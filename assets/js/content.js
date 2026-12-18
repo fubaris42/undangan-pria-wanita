@@ -79,7 +79,6 @@
         timeLabel: "Rabu Pon, 6 Januari 2027",
         venue: "Kediaman Bpk. H. Misdi Mujianto",
         address: "Pesayangan, Penanggungan, Wanayasa, Banjarnegara",
-        hosts: "Bersama Ibu Hj. Partiah dan keluarga besar",
         /* All-day event: start is the date itself, end is exclusive (next day). */
         allDay: true,
         start: "2027-01-06",
@@ -97,7 +96,6 @@
         timeLabel: "Minggu–Selasa, 3–5 Januari 2027",
         venue: "Kediaman Bpk. H. Misdi Mujianto",
         address: "Pesayangan, Penanggungan, Wanayasa, Banjarnegara",
-        hosts: "Bersama Ibu Hj. Partiah dan keluarga besar",
         allDay: true,
         start: "2027-01-03",
         end: "2027-01-06",

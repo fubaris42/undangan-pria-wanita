@@ -2486,12 +2486,20 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
 }
 
 .event__num {
+  flex: 0 0 auto;
   color: var(--color-signal-text);
+  white-space: nowrap;
 }
 
 .event__time {
+  align-self: baseline;
   text-align: right;
   font-variant-numeric: tabular-nums;
+  font-size: clamp(0.98rem, 0.85rem + 0.55vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+  color: var(--color-ink);
 }
 
 .event__name {
@@ -2516,23 +2524,9 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
   color: var(--color-muted);
 }
 
-.event__address:has(+ .event__hosts) {
-  margin-bottom: 6px;
-}
-
 .event__venue:empty,
-.event__address:empty,
-.event__hosts:empty {
+.event__address:empty {
   display: none;
-}
-
-.event__hosts {
-  max-width: 38ch;
-  margin-bottom: 20px;
-  font-size: var(--text-sm);
-  font-style: italic;
-  line-height: 1.6;
-  color: var(--color-muted);
 }
 
 .event__actions {
@@ -3463,6 +3457,10 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
   }
   .hero__foot {
     gap: 16px;
+  }
+  .event__time {
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
   }
   .hero__actions {
     gap: 8px 18px;
