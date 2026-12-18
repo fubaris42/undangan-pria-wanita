@@ -823,7 +823,7 @@ main,
   margin-bottom: 12px;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(2.8rem, 6.4vw, 6.4rem);
+  font-size: clamp(1.7rem, 3.9vw, 4.2rem);
   line-height: 0.86;
   letter-spacing: -0.04em;
   color: var(--color-on-deep);
@@ -843,6 +843,29 @@ main,
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-on-deep-muted);
+}
+
+.threshold__guest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-top: 12px;
+}
+
+.threshold__guest-label {
+  color: var(--color-on-deep-muted);
+}
+
+.threshold__guest-name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.1rem, 0.9rem + 0.5vw, 1.45rem);
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--color-on-deep);
+  overflow-wrap: anywhere;
 }
 
 .threshold__action {
@@ -1136,7 +1159,7 @@ main,
 .nav__mark-names {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.45rem;
+  font-size: clamp(1rem, 1.25vw, 1.45rem);
   line-height: 1;
   letter-spacing: -0.02em;
 }
@@ -1327,7 +1350,7 @@ main,
     display: none;
   }
   .nav__mark-names {
-    font-size: 1.3rem;
+    font-size: 1rem;
   }
 }
 
@@ -1580,6 +1603,26 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
   min-width: 0;
 }
 
+.hero__guest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin-bottom: 10px;
+  color: var(--color-muted);
+}
+
+.hero__guest-name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-ink);
+}
+
 .hero__kicker {
   display: flex;
   align-items: center;
@@ -1599,6 +1642,7 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
 .hero__names {
   margin-bottom: 26px;
   color: var(--color-ink);
+  font-size: clamp(1.85rem, 4.85vw, 5.8rem);
 }
 
 .hero__line {
@@ -2019,6 +2063,17 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
 
 .mempelai__person:nth-child(2) p {
   margin-left: auto;
+}
+
+.mempelai__person .mempelai__address {
+  margin-top: 8px;
+  max-width: 36ch;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: 0.1em;
+  line-height: 1.65;
+  text-transform: uppercase;
+  color: var(--color-muted);
 }
 
 /* ------------------------------------------------------------------ oaths -- */
@@ -2450,6 +2505,25 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
   max-width: 36ch;
   margin-bottom: 20px;
   font-size: var(--text-sm-plus);
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.event__address:has(+ .event__hosts) {
+  margin-bottom: 6px;
+}
+
+.event__venue:empty,
+.event__address:empty,
+.event__hosts:empty {
+  display: none;
+}
+
+.event__hosts {
+  max-width: 38ch;
+  margin-bottom: 20px;
+  font-size: var(--text-sm);
+  font-style: italic;
   line-height: 1.6;
   color: var(--color-muted);
 }
@@ -2999,7 +3073,7 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
   margin-bottom: 8px;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(3rem, 9vw, 8rem);
+  font-size: clamp(1.55rem, 5vw, 4.8rem);
   line-height: 0.86;
   letter-spacing: -0.04em;
   color: var(--color-on-deep);
@@ -3034,6 +3108,80 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
   letter-spacing: 0;
   text-transform: none;
   color: var(--color-on-deep);
+}
+
+.footer__info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: 1060px;
+  margin-top: clamp(28px, 5vh, 48px);
+  text-align: left;
+}
+
+.footer__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 20px 22px;
+  border: 1px solid var(--color-on-deep-rule);
+  border-radius: var(--radius-card);
+  background-color: color-mix(in srgb, var(--color-moss-raised) 70%, transparent);
+  color: var(--color-on-deep);
+  transition: var(--surface-transition);
+}
+
+.footer__card-label {
+  color: var(--color-on-deep-muted);
+}
+
+.footer__card-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1.05rem + 0.5vw, 1.55rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--color-on-deep);
+}
+
+.footer__card-note {
+  color: var(--color-on-deep-muted);
+}
+
+.footer__account {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.footer__card .btn {
+  margin-top: 4px;
+}
+
+.footer__copy-status {
+  min-height: 1.5em;
+  color: var(--color-highlight-soft);
+}
+
+.footer__info + .footer__base {
+  margin-top: 28px;
+}
+
+.footer__credit {
+  margin-top: 26px;
+  color: var(--color-on-deep-muted);
+}
+
+.footer__credit-name {
+  color: var(--color-highlight-soft);
+  font-weight: 500;
+}
+
+@media (max-width: 860px) {
+  .footer__info {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .footer__sprig {
@@ -3398,7 +3546,7 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
     padding-top: 18px;
   }
   .threshold__names {
-    font-size: clamp(2.6rem, 14vw, 4rem);
+    font-size: clamp(1.25rem, 5.8vw, 2.1rem);
   }
   .threshold__action {
     align-items: flex-start;
@@ -3446,7 +3594,7 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
     right: 0;
   }
   .nav__mark-names {
-    font-size: 1.15rem;
+    font-size: 0.92rem;
   }
   .threshold__cal {
     width: min(300px, 72vw);
@@ -3497,6 +3645,7 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
   .threshold,
   .wish,
   .nav__panel,
+  .footer__card,
   .acara__map-fallback,
   .acara__map-frame {
     background-color: Canvas !important;

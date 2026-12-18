@@ -29,4 +29,4 @@ The WebGL background field (`assets/js/field.js`) is original code written for t
 
 ## Content
 
-Names, parents, dates, venues, addresses, seeded guest prayers, and the `.ics` metadata are sample content for this build. Replace them and confirm all details before publishing.
+Names, parents, dates, venues, addresses, contact person, bank details, guest greeting, and the `.ics` metadata are set for Tri Widiyanto and Tri Widiyaningsih in `assets/js/content.js` and `src/index.html`. Confirm all details with the family before sharing the invitation widely.

@@ -1,7 +1,7 @@
-/* Orchestration: content binding, threshold veil, Lenis + GSAP scroll
-   choreography, scene tone switching for the WebGL field, horizontal "Tiga
-   Doa" chapter, Google Maps tabs, calendar export, local-first RSVP/wishes
-   and the magnetic cursor. */
+/* Orchestration: content binding, guest link greeting, threshold veil,
+   Lenis + GSAP scroll choreography, scene tone switching for the WebGL field,
+   horizontal "Tiga Doa" chapter, Google Maps tabs, calendar export,
+   copy-to-clipboard and the magnetic cursor. */
 (function () {
   "use strict";
 
@@ -120,11 +120,25 @@
       if (threshold && cfg.couple.groom && cfg.couple.bride) {
         threshold.setAttribute("aria-label", "Undangan pernikahan " + cfg.couple.groom.short + " dan " + cfg.couple.bride.short);
       }
-      var messageInput = $("#message");
-      if (messageInput && cfg.couple.groom && cfg.couple.bride) {
-        messageInput.setAttribute("placeholder", "Tulis doa untuk " + cfg.couple.groom.short + " dan " + cfg.couple.bride.short);
-      }
     }
+  }
+
+  // Guest personalisation: editable link query, e.g. ?kepada=Bapak%20Budi
+  function applyGuest() {
+    var guest = "";
+    try {
+      var params = new URLSearchParams(window.location.search);
+      guest = (params.get("kepada") || params.get("to") || params.get("nama") || params.get("untuk") || "").trim();
+    } catch (err) {
+      guest = "";
+    }
+    // Collapse whitespace and cap the length so a long query cannot break the layout.
+    guest = guest.replace(/\s+/g, " ").slice(0, 80);
+    var fallback = (cfg.guest && cfg.guest.fallback) || "Bapak/Ibu/Saudara/i";
+    $all("[data-guest-name]").forEach(function (el) {
+      el.textContent = guest || fallback;
+    });
+    doc.classList.toggle("has-guest", !!guest);
   }
 
   // ------------------------------------------------------------- navigation --
@@ -432,9 +446,9 @@
     }
 
     doc.classList.add("is-opening");
-    var label = "Undangan — 12 Juni 2027";
+    var label = "Undangan";
     if (cfg.couple && cfg.couple.groom && cfg.couple.bride) {
-      label = cfg.couple.groom.short + " & " + cfg.couple.bride.short + " — " + (cfg.couple.dateLabel || "12 Juni 2027");
+      label = cfg.couple.groom.short + " & " + cfg.couple.bride.short + (cfg.couple.dateLabel ? " — " + cfg.couple.dateLabel : "");
     }
     Inv.kinetic.veil({
       label: label,
@@ -865,9 +879,21 @@
     return out.join("\r\n");
   }
 
+  function dayStamp(value) {
+    var match = String(value || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return match ? match[1] + match[2] + match[3] : null;
+  }
+
   function buildIcs(event) {
-    var start = utcStamp(new Date(event.start));
-    var end = utcStamp(new Date(event.end));
+    var start;
+    var end;
+    if (event.allDay) {
+      start = dayStamp(event.start);
+      end = dayStamp(event.end);
+    } else {
+      start = utcStamp(new Date(event.start));
+      end = utcStamp(new Date(event.end));
+    }
     if (!start || !end) return null;
     var now = new Date();
     var stamp = utcStamp(now);
@@ -880,8 +906,8 @@
       "BEGIN:VEVENT",
       "UID:" + (event.uid || "event-" + Date.now() + "@undangan.local"),
       "DTSTAMP:" + stamp,
-      "DTSTART:" + start,
-      "DTEND:" + end,
+      event.allDay ? "DTSTART;VALUE=DATE:" + start : "DTSTART:" + start,
+      event.allDay ? "DTEND;VALUE=DATE:" + end : "DTEND:" + end,
       "SUMMARY:" + escapeIcs(event.title || event.label || "Undangan"),
       "LOCATION:" + escapeIcs([event.venue, event.address].filter(Boolean).join(", ")),
       "DESCRIPTION:" + escapeIcs(event.description || "")
@@ -923,6 +949,47 @@
       var btn = event.target.closest ? event.target.closest("[data-ics]") : null;
       if (!btn) return;
       downloadIcs(btn.getAttribute("data-ics"));
+    });
+  }
+
+  function initCopy() {
+    document.addEventListener("click", function (event) {
+      var btn = event.target.closest ? event.target.closest("[data-copy]") : null;
+      if (!btn) return;
+      var value = btn.getAttribute("data-copy") || "";
+      var status = $("[data-copy-status]");
+      var announce = function (message) {
+        if (status) status.textContent = message;
+      };
+      var fallback = function () {
+        var field = document.createElement("textarea");
+        field.value = value;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        var ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (err) {
+          ok = false;
+        }
+        field.remove();
+        return ok;
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(
+          function () {
+            announce("Nomor rekening disalin.");
+          },
+          function () {
+            announce(fallback() ? "Nomor rekening disalin." : "Salin manual: " + value);
+          }
+        );
+      } else {
+        announce(fallback() ? "Nomor rekening disalin." : "Salin manual: " + value);
+      }
     });
   }
 
@@ -1004,206 +1071,6 @@
     select(firstKey, false, false);
   }
 
-  // ---------------------------------------------------------------- wishes ---
-
-  var WISH_MARK =
-    '<svg class="wish__mark" viewBox="0 0 26 12" aria-hidden="true" focusable="false">' +
-    '<path d="M1 10C7 2 15 1 25 3 18 10 8 13 1 10Z" fill="none" stroke="currentColor" stroke-width=".9"/>' +
-    '<path d="M4 9C9 6 15 4 22 4" fill="none" stroke="currentColor" stroke-width=".55" stroke-opacity=".5"/>' +
-    "</svg>";
-
-  function buildWishCard(wish, animate) {
-    var card = document.createElement("article");
-    card.className = animate === false ? "wish" : "wish wish--new";
-    card.innerHTML = WISH_MARK;
-    var text = document.createElement("p");
-    text.className = "wish__text";
-    text.textContent = wish.message;
-    var meta = document.createElement("footer");
-    meta.className = "wish__meta";
-    var name = document.createElement("span");
-    name.className = "wish__name";
-    name.textContent = wish.name;
-    var note = document.createElement("span");
-    note.className = "wish__note";
-    note.textContent = wish.attendance || "Hadir";
-    meta.appendChild(name);
-    meta.appendChild(note);
-    card.appendChild(text);
-    card.appendChild(meta);
-    return card;
-  }
-
-  function renderSeedWishes(list) {
-    if (!list || !Array.isArray(cfg.wishes)) return;
-    $all("[data-seed-wish]", list).forEach(function (el) {
-      el.remove();
-    });
-    cfg.wishes.forEach(function (wish) {
-      if (!wish || !wish.name || !wish.message) return;
-      var card = buildWishCard({ name: String(wish.name), message: String(wish.message), attendance: wish.attendance || "Hadir" }, false);
-      card.setAttribute("data-seed-wish", "");
-      list.appendChild(card);
-    });
-  }
-
-  function loadStoredWishes() {
-    try {
-      var raw = window.localStorage.getItem(cfg.storageKey || "sakan-wishes-v1");
-      var parsed = raw ? JSON.parse(raw) : [];
-      if (!Array.isArray(parsed)) return [];
-      return parsed.filter(function (item) {
-        return item && typeof item.name === "string" && typeof item.message === "string" && typeof item.attendance === "string";
-      });
-    } catch (err) {
-      return [];
-    }
-  }
-
-  function saveStoredWishes(list) {
-    try {
-      window.localStorage.setItem(cfg.storageKey || "sakan-wishes-v1", JSON.stringify(list.slice(0, 30)));
-      return true;
-    } catch (err) {
-      return false;
-    }
-  }
-
-  function initRsvp() {
-    var form = $("#rsvp-form");
-    if (!form) return;
-    var list = $("#wishes");
-    var submit = $('button[type="submit"]', form);
-    var statusEl = $("[data-form-status]", form);
-    var nameInput = $("#name", form);
-    var messageInput = $("#message", form);
-    var nameError = $('[data-error-for="name"]', form);
-    var messageError = $('[data-error-for="message"]', form);
-    var endpoint = (form.getAttribute("data-endpoint") || cfg.rsvpEndpoint || "").trim();
-    var stored = loadStoredWishes();
-
-    renderSeedWishes(list);
-    stored.forEach(function (wish) {
-      if (!list) return;
-      list.insertBefore(buildWishCard(wish, false), list.firstChild);
-    });
-
-    function setError(input, errorEl, text) {
-      if (!input || !errorEl) return;
-      errorEl.textContent = text || "";
-      if (text) input.setAttribute("aria-invalid", "true");
-      else input.removeAttribute("aria-invalid");
-    }
-
-    function validate() {
-      var name = nameInput.value.trim().replace(/\s+/g, " ");
-      var message = messageInput.value.trim().replace(/[ \t]+/g, " ");
-      var firstInvalid = null;
-      if (name.length < 2) {
-        setError(nameInput, nameError, "Tulis nama Anda, minimal dua huruf.");
-        firstInvalid = firstInvalid || nameInput;
-      } else {
-        setError(nameInput, nameError, "");
-      }
-      if (message.length < 4) {
-        setError(messageInput, messageError, "Tulis doa atau ucapan singkat.");
-        firstInvalid = firstInvalid || messageInput;
-      } else {
-        setError(messageInput, messageError, "");
-      }
-      if (message.length > 280) {
-        setError(messageInput, messageError, "Ucapan terlalu panjang. Gunakan 280 huruf atau kurang.");
-        firstInvalid = firstInvalid || messageInput;
-      }
-      if (firstInvalid) {
-        firstInvalid.focus();
-        return null;
-      }
-      var checked = form.querySelector('input[name="attendance"]:checked');
-      var attendance = checked && ["Hadir", "Belum pasti", "Tidak hadir"].indexOf(checked.value) !== -1 ? checked.value : "Hadir";
-      return { name: name.slice(0, 40), message: message.slice(0, 280), attendance: attendance };
-    }
-
-    nameInput.addEventListener("input", function () {
-      if (nameInput.getAttribute("aria-invalid") === "true") setError(nameInput, nameError, "");
-    });
-    messageInput.addEventListener("input", function () {
-      if (messageInput.getAttribute("aria-invalid") === "true") setError(messageInput, messageError, "");
-    });
-
-    function resetForm() {
-      form.reset();
-      var defaultChoice = form.querySelector('input[name="attendance"][value="Hadir"]');
-      if (defaultChoice) defaultChoice.checked = true;
-    }
-
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      var wish = validate();
-      if (!wish) {
-        if (statusEl) statusEl.textContent = "";
-        return;
-      }
-      wish.id = "w-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
-
-      if (!endpoint) {
-        var card = buildWishCard(wish);
-        if (list) {
-          list.insertBefore(card, list.firstChild);
-          requestAnimationFrame(function () {
-            card.classList.remove("wish--new");
-          });
-        }
-        stored.push(wish);
-        var saved = saveStoredWishes(stored);
-        resetForm();
-        if (statusEl) {
-          statusEl.textContent = saved
-            ? "Doa Anda tersimpan di perangkat ini."
-            : "Doa tampil di halaman ini, tetapi tidak dapat disimpan di perangkat.";
-        }
-        return;
-      }
-
-      // Remote endpoint: optimistic card, then reconcile with the real response.
-      var optimistic = buildWishCard(wish);
-      optimistic.classList.add("is-pending");
-      if (list) list.insertBefore(optimistic, list.firstChild);
-      var original = { name: wish.name, message: wish.message, attendance: wish.attendance };
-      resetForm();
-      submit.disabled = true;
-      var oldLabel = submit.textContent;
-      submit.textContent = "Mengirim…";
-      if (statusEl) statusEl.textContent = "";
-
-      window
-        .fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(wish)
-        })
-        .then(function (response) {
-          if (!response.ok) throw new Error("HTTP " + response.status);
-          optimistic.classList.remove("is-pending");
-          stored.push(wish);
-          saveStoredWishes(stored);
-          if (statusEl) statusEl.textContent = "Doa Anda sudah terkirim.";
-        })
-        .catch(function () {
-          optimistic.remove();
-          nameInput.value = original.name;
-          messageInput.value = original.message;
-          var radio = form.querySelector('input[name="attendance"][value="' + original.attendance + '"]');
-          if (radio) radio.checked = true;
-          if (statusEl) statusEl.textContent = "Doa belum terkirim. Periksa koneksi lalu coba lagi.";
-        })
-        .then(function () {
-          submit.disabled = false;
-          submit.textContent = oldLabel;
-        });
-    });
-  }
-
   // ---------------------------------------------------------------- cursor ---
 
   function initCursor() {
@@ -1253,7 +1120,7 @@
       doc.classList.remove("cursor-active");
     });
     document.addEventListener("pointerover", function (event) {
-      var active = !!(event.target.closest && event.target.closest("a, button, label.choice, [data-magnetic], summary"));
+      var active = !!(event.target.closest && event.target.closest("a, button, [data-magnetic], summary"));
       doc.classList.toggle("cursor-active", active);
     });
     document.addEventListener("pointerdown", function () {
@@ -1273,6 +1140,7 @@
     heroCal = hero ? $(".cal", hero) : null;
 
     applyContent();
+    applyGuest();
     initNav();
     initAnchors();
     collectScenes();
@@ -1282,8 +1150,8 @@
 
     initLenis();
     initCalendar();
+    initCopy();
     initMap();
-    initRsvp();
     initCursor();
     if (Inv.audio) Inv.audio.init();
     if (Inv.botanicals) Inv.botanicals.init({ lenis: lenis });
@@ -1344,6 +1212,7 @@
     Inv.app = {
       open: openInvitation,
       applyContent: applyContent,
+      applyGuest: applyGuest,
       map: initMap,
       audio: Inv.audio,
       calligraphy: Inv.calligraphy,
