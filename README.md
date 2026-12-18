@@ -1,0 +1,129 @@
+# Raka & Salma, Undangan Pernikahan Digital
+
+A zero-raster, brutalist-editorial Islamic wedding invitation built as a static site. No photographs are used anywhere on the page. Every visual is either a hairline SVG botanical, a bespoke Diwani calligraphy path, a generated rosette, or a live WebGL shader field.
+
+The design concept is **MIHRAB / 01**: the earlier quiet "Mihrab Garden" idea pushed into an editorial system. Warm bone paper (`#F2EEE3`), near-black forest ink (`#0F1A15`), sage mist, and a single saffron accent (`#FF5A1F`) reserved for interactive and active states. Oversized Cormorant Garamond display type sits against 10–12 px DM Mono metadata, Plus Jakarta Sans body copy, and Al-Diwani Al-Majd / Samt 7017 Arabic.
+
+## Run locally
+
+```bash
+python3 -m http.server 4173
+# open http://127.0.0.1:4173/
+```
+
+There is no bundler or runtime dependency. The site loads GSAP 3.15.1, ScrollTrigger, Lenis 1.3.31, and its fonts from local files under `assets/`. Runtime network requests are limited to the YouTube IFrame API for the nasheed and the Google Maps embed in the Acara section, so the invitation needs internet access for sound and map tiles.
+
+QA shortcut: append `?opened=1` to skip the first-visit threshold overlay. The threshold is shown once per browser session otherwise.
+
+## What is on the page
+
+1. **Threshold** — a deep-ink cover with a pen-drawn Diwani *Bismillah*, a 0 to 100% counter, and the "Buka Undangan" button. The reveal runs about 2.5 seconds, then a three-panel veil lifts the cover into the hero.
+2. **01 — Pembuka (Hero)** — the bone-paper opening scene with oversized names, Diwani *"يا سكن النفس ومأمنها"*, one sentence, two actions, and the layered mihrab garden with pointer, scroll-velocity, and scroll-parallax motion.
+3. **02 — Perjanjian** — a pinned, dark scene. Hairline vines grow down both margins, the Ar-Rum 21 excerpt draws itself in Diwani paths, the stanza reveals line by line, a kinetic word band slides across the background, and a progress rail tracks the scroll.
+4. **03 — Mempelai** — the interlocking R/S monogram inside an almond-and-dot ring, surrounded by orchid, jasmine, olive, and eucalyptus sprays, with a central *mawaddah* calligraphy draw and both names and parents.
+5. **04 — Tiga doa** — pinned horizontal panels for *Sakinah*, *Mawaddah*, and *Rahmah*, each with its own calligraphy draw and letter animation, ending on the coda "Dengan halal-Nya Allah kita dipersatukan." Below 60.01rem (and under reduced motion) the panels stack vertically.
+6. **05 — Acara** — the date, two event rows with `.ics` calendar export, Google Maps direction links, and a tabbed Google Maps embed for Akad / Walimah with a FLIP-animated tab ink, a clip wipe between maps, and a schematic fallback card.
+7. **06 — Doa restu** — a hairline form and a stationery-style stream of prayers on a deep-sage scene, stored locally by default.
+8. **07 — Penutup** — *Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair* drawn in Diwani, translation, names, and credits.
+
+## Design and motion system
+
+- **WebGL field** (`assets/js/field.js`) — a fixed, full-viewport raw WebGL canvas behind the content. A single fragment shader draws domain-warped contour ribbons, a pointer lens/ripple with an ember glow, scroll-velocity warp, film grain, and a light/dark palette blend. Scene changes (`data-tone`) cross-fade the palette; scroll and pointer velocity feed shader uniforms. Rendering is capped at 2× DPR and ~2.3 megapixels, uses a single full-screen triangle, and stops when the page is hidden. Under reduced motion it renders one static frame. If WebGL is unavailable, `no-webgl` is added to `<html>` and a CSS gradient fallback takes over.
+- **Kinetic layer** (`assets/js/kinetic.js`) — splits `data-kinetic` headings into lines, words, and characters with masked reveals; decodes navigation labels with a scramble effect; skews and stretches display type with scroll velocity; drives magnetic button pulls; renders the three-panel veil transition used for opening the invitation and jumping between scenes; and positions the map tab ink with FLIP.
+- **Scroll choreography** (`assets/js/app.js`) — Lenis inertia is driven from GSAP's ticker, with scroll velocity passed to the kinetic layer and WebGL field. ScrollTrigger handles the pinned covenant and horizontal oaths timelines, reveals, wipes, calligraphy draws, and scene tracking. Scene tracking updates the WebGL tone, the active nav item, the scene tag/HUD, and the `is-deep` cursor state.
+- **GPU-first rules** — animations stay on `transform`, `opacity`, `clip-path`, and shader uniforms. Initial hidden states that GSAP animates are set from JavaScript, not CSS transforms.
+- **Veil transitions** — nav clicks and the threshold button play an ink/accent/paper panel wipe with a scene label; the destination jump happens at the covered midpoint so there is no visible hard cut.
+
+## Files
+
+```
+index.html                  assembled production page (open this)
+src/index.html              editable HTML source with {{tokens}}
+src/generated/*.json        generated calligraphy and botanicals
+assets/css/styles.css       design tokens, layout, motion, reduced-motion rules
+assets/fonts/*.woff2        self-hosted Cormorant Garamond, Plus Jakarta Sans, DM Mono,
+                            Al-Diwani Al-Majd, Samt 7017
+assets/js/content.js        editable facts: events, .ics, audio, RSVP endpoint
+assets/js/audio.js          hidden YouTube player, 1.5 s fades, HUD cadence
+assets/js/calligraphy.js    stroke-dashoffset pen-mask + contour engine
+assets/js/botanicals.js     hero sway, pointer + scroll-velocity parallax
+assets/js/petals.js         2D canvas petal drift inside the hero garden
+assets/js/field.js          WebGL shader background and fallback handling
+assets/js/kinetic.js        text splitting, scramble, velocity distortion, veil, FLIP, magnetism
+assets/js/app.js            threshold, Lenis, ScrollTrigger, scenes, map tabs, RSVP, cursor
+assets/svg/favicon.svg      vector favicon
+assets/svg/rosette.svg      vector rosette derived from svgs/g913.svg
+assets/vendor/*.min.js      GSAP, ScrollTrigger, Lenis (local copies)
+scripts/                    reproducible generators and requirements
+calligraph/ flowers/ svgs/  supplied reference inputs, not referenced by the page
+.hallmark/                  Hallmark sweep screenshots and build log
+```
+
+## Editing the invitation
+
+All copy and sample data live in `src/index.html` and `assets/js/content.js`. Change the source, then reassemble:
+
+```bash
+python3 scripts/assemble.py
+# or rebuild generated vector art first:
+bash scripts/build_all.sh
+```
+
+`build_all.sh` needs Python 3.11+ and `pip install -r scripts/requirements.txt`. It is only required when changing vector art or re-running the assembly; the shipped `index.html` is already complete.
+
+### Facts you will want to replace
+
+Everything personal on this page is **sample content for the build**:
+
+- Names, parents, date, times, venues, and addresses in `src/index.html` and `assets/js/content.js`.
+- The four seeded guest prayers in `src/index.html` (`#wishes`). They are demo entries, not real messages from real guests.
+- The nasheed is the public YouTube video `Xn4IdApc2CY` by Dr. Mohamed Maghawry. Confirm permission and regional availability with the rights holder before publishing this invitation publicly.
+
+Edit `.ics` event times in `assets/js/content.js` under `events` (local time with UTC offset, e.g. `2027-06-12T09:00:00+07:00`). Map embeds and "Petunjuk arah" links are built from each event's `mapQuery`.
+
+### RSVP and guest prayers
+
+By default `rsvpEndpoint` is empty. The form then saves the prayer to `localStorage` on the guest's own device and says so plainly: "Doa Anda tersimpan di perangkat ini." Nothing is sent anywhere.
+
+To collect prayers centrally, set `rsvpEndpoint` in `assets/js/content.js` (or `data-endpoint` on the form) to a `POST` URL that accepts JSON:
+
+```json
+{ "name": "…", "attendance": "Hadir | Belum pasti | Tidak hadir", "message": "…", "id": "…" }
+```
+
+When an endpoint is configured the card appears optimistically, then either stays on a successful response or is removed, the fields restored, and an inline error shown if the request fails. Add server-side validation and rate limiting at that endpoint. Stored local wishes keep only the latest 30.
+
+### Soundtrack and HUD
+
+The audio controller loads the YouTube IFrame API, keeps a hidden player off-screen, and starts it in the same click that opens the invitation. Volume fades over 1.5 seconds in both directions. The HUD bars animate only while the player is in its playing state and settle to a low rest when silent.
+
+Cross-origin YouTube audio samples are not available to the page, so the HUD follows the player's real play state, clock, and volume envelope rather than analysing the vocal signal. If YouTube is blocked or the video is unavailable, the HUD shows a dimmed, disabled state; the invitation still works completely without sound.
+
+## Accessibility and resilience
+
+- `prefers-reduced-motion: reduce` removes Lenis inertia, pinning, horizontal oath panels, veil transitions, reveals, wipes, calligraphy drawing, shader motion, petals, botanicals, and the custom cursor. The threshold becomes static and ready immediately, headings render unsplit, and the WebGL field draws a single static frame.
+- Touch and coarse pointers get no magnetic cursor or hover-only behaviour; pointer moves on touch feed the shader through touch events instead, and device orientation feeds it where available.
+- Without WebGL the shader canvas is hidden and a CSS gradient fallback plus dark-section gradients keep every scene legible.
+- Without JavaScript the threshold is hidden, all calligraphy, botanicals, map, copy, and wishes are visible, and the native form stays in the document (it has no backend without JavaScript).
+- While the threshold is open, the rest of the page is marked `inert` and scrolling is locked. A 7-second inline safety timer prevents the threshold from trapping visitors if a script fails to load.
+- All controls have instant `:focus-visible` rings, 44 px minimum targets, labelled fields, inline errors, a polite live status for form and audio messages, and a skip link.
+- The page has no `<img>` elements with raster sources. The only `url()` images are local SVG paths used as CSS masks. The supplied JPG/AVIF reference files are never requested.
+
+## Verification
+
+Checked in headless Google Chrome (SwiftShader WebGL) against the local static server:
+
+- Threshold flow: count-up, button enable, click → veil → hero, `inert`/scroll lock release, `sessionStorage` opened flag, audio start, and hero entrance.
+- Navigation: anchor click plays the veil, jumps to the scene top, updates the scene tag, active nav item, and light/dark tone; map tabs switch the ink position, iframe source, title, caption, and panel clip wipe.
+- Doa restu: validation, optimistic local card insert, status message, and `sakan-wishes-v1` persistence.
+- Calendar export: captured the generated `.ics` blob for Akad and checked its fields and CRLF folding.
+- Layout checks at 1440×900, 1366×768, 1280×720, 1024×768, 768×1024, 390×844, and 375×667: no horizontal overflow, mobile menu toggle, vertical oath fallback, and threshold counter placement.
+- Reduced-motion emulation: static threshold, no veil/Lenis/pins, all reveals and calligraphy visible, static shader frame.
+- WebGL-disabled run: `no-webgl` fallback active, content legible on light and dark scenes.
+- Zero console errors in all runs.
+
+Not verified here: real-GPU frame rate, physical iOS/Android hardware, Safari/Firefox, live YouTube playback, and Google Maps tile loading on real networks. Test those on target devices before launch.
+
+## Credits and licences
+
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The short version: Cormorant Garamond, Plus Jakarta Sans, and DM Mono are self-hosted from Google Fonts under the SIL Open Font License; GSAP and Lenis are local copies under their respective licences; the Diwani calligraphy is outlined from Al-Diwani Al-Majd by Mohammed Isam; Al-Diwani Al-Majd and Samt 7017 web fonts were downloaded from arfonts.net with **unclear licensing** — confirm or replace them before publishing. All botanical and monogram SVG art was generated for this build.

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#F9F7F2"/>
+  <circle cx="32" cy="32" r="25" fill="none" stroke="#3B5249" stroke-width="1.2"/>
+  <path d="M32 7v7M32 50v7M7 32h7M50 32h7" fill="none" stroke="#6B8378" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="32" y="41" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="400" fill="#3B5249">R&amp;S</text>
+</svg>

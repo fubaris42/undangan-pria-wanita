@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="id" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raka &amp; Salma, Undangan Pernikahan 12 Juni 2027</title>
+  <meta name="description" content="Undangan pernikahan Raka Dhiyaulhaq dan Salma Nur Aisyah, Sabtu, 12 Juni 2027 di Jakarta Selatan. Akad, walimah, kalender, dan doa restu.">
+  <meta name="theme-color" content="#0B1512">
+  <meta name="color-scheme" content="light">
+  <meta property="og:title" content="Raka &amp; Salma, Undangan Pernikahan 12 Juni 2027">
+  <meta property="og:description" content="Undangan pernikahan Raka Dhiyaulhaq dan Salma Nur Aisyah, Sabtu, 12 Juni 2027 di Jakarta Selatan.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cormorant-roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/al-diwani-al-majd.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/samt-7017.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.remove("no-js");
+      d.classList.add("js");
+      window.__thresholdFallback = window.setTimeout(function () {
+        d.classList.add("threshold-skipped");
+      }, 7000);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#hero">Lewati ke undangan</a>
+
+  <div class="field-fallback" aria-hidden="true"></div>
+  <canvas class="field" id="field" aria-hidden="true"></canvas>
+
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>{{bot:symbols}}</defs>
+  </svg>
+
+  <svg class="grain" aria-hidden="true" focusable="false">
+    <filter id="paper-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.86" numOctaves="2" stitchTiles="stitch"></feTurbulence>
+      <feColorMatrix type="saturate" values="0"></feColorMatrix>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#paper-grain)"></rect>
+  </svg>
+
+  <div class="progress" aria-hidden="true"><span class="progress__bar" data-progress></span></div>
+
+  <div class="threshold" id="threshold" data-threshold role="dialog" aria-modal="true" aria-label="Undangan pernikahan Raka dan Salma">
+    <div class="threshold__grid container">
+      <div class="threshold__top meta">
+        <span>Undangan pernikahan — No. 001</span>
+        <span>Jakarta Selatan / 2027</span>
+      </div>
+      <div class="threshold__center">
+        <p class="threshold__arabic arabic-display" lang="ar" dir="rtl" data-bind="arabic.invitation">دعوة زفاف</p>
+        <div class="threshold__cal" lang="ar" dir="rtl">{{cal:bismillah}}</div>
+      </div>
+      <div class="threshold__bottom">
+        <div class="threshold__names-wrap">
+          <p class="threshold__names"><span data-bind="couple.groom.short">Raka</span><span class="threshold__amp">&amp;</span><span data-bind="couple.bride.short">Salma</span></p>
+          <p class="threshold__date" data-bind="couple.dateLabel">Sabtu, 12 Juni 2027</p>
+        </div>
+        <div class="threshold__action">
+          <p class="threshold__count" aria-hidden="true"><span data-threshold-count>0</span><span class="threshold__pct">%</span></p>
+          <div class="threshold__progress" aria-hidden="true"><span class="threshold__bar" data-threshold-bar></span></div>
+          <button class="btn btn--accent threshold__btn" type="button" data-open-invitation disabled data-magnetic>Buka Undangan</button>
+          <p class="threshold__note">Aktifkan suara untuk menemani perjalanan ini.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav" data-nav>
+    <div class="container nav__inner">
+      <a class="nav__mark" href="#hero" aria-label="Kembali ke awal undangan">
+        <span class="nav__mark-dot" aria-hidden="true"></span>
+        <span class="nav__mark-names"><span data-bind="couple.groom.short">Raka</span> <span class="nav__amp">&amp;</span> <span data-bind="couple.bride.short">Salma</span></span>
+        <span class="nav__mark-meta meta">Undangan / 2027</span>
+      </a>
+      <nav class="nav__links" aria-label="Navigasi utama">
+        <a class="nav__link" href="#perjanjian"><span class="nav__num">02</span><span class="nav__label" data-scramble>Perjanjian</span></a>
+        <a class="nav__link" href="#mempelai"><span class="nav__num">03</span><span class="nav__label" data-scramble>Mempelai</span></a>
+        <a class="nav__link" href="#janji"><span class="nav__num">04</span><span class="nav__label" data-scramble>Tiga doa</span></a>
+        <a class="nav__link" href="#acara"><span class="nav__num">05</span><span class="nav__label" data-scramble>Acara</span></a>
+        <a class="nav__link" href="#doa"><span class="nav__num">06</span><span class="nav__label" data-scramble>Doa restu</span></a>
+      </nav>
+      <div class="nav__right">
+        <span class="nav__now meta" aria-hidden="true"><span data-scene-now>01</span> / 07</span>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-panel" data-nav-toggle>Menu</button>
+      </div>
+    </div>
+    <nav class="nav__panel" id="nav-panel" aria-label="Navigasi seluler" data-nav-panel hidden>
+      <div class="container nav__panel-inner">
+        <a class="nav__panel-link" href="#perjanjian"><span class="meta">02</span><span>Perjanjian</span></a>
+        <a class="nav__panel-link" href="#mempelai"><span class="meta">03</span><span>Mempelai</span></a>
+        <a class="nav__panel-link" href="#janji"><span class="meta">04</span><span>Tiga doa</span></a>
+        <a class="nav__panel-link" href="#acara"><span class="meta">05</span><span>Acara</span></a>
+        <a class="nav__panel-link" href="#doa"><span class="meta">06</span><span>Doa restu</span></a>
+        <a class="nav__panel-link nav__panel-link--top" href="#hero"><span class="meta">01</span><span>Kembali ke awal</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="hero" tabindex="-1" aria-labelledby="hero-title" data-tone="light" data-scene="01" data-scene-name="Pembuka">
+      <div class="container hero__inner">
+        <div class="hero__top meta">
+          <span><span class="meta__dot" aria-hidden="true"></span>Undangan pernikahan — No. 001</span>
+          <span class="hero__top-mid">Gulir untuk membuka</span>
+          <span class="hero__top-end">Jakarta Selatan — 2027</span>
+        </div>
+        <div class="hero__stage">
+          <div class="hero__copy">
+            <p class="hero__kicker meta"><span class="hero__kicker-line" aria-hidden="true"></span>Sabtu, 12 Juni 2027</p>
+            <h1 class="hero__names" id="hero-title" data-kinetic="hero">
+              <span class="hero__line"><span class="hero__line-inner" data-bind="couple.groom.short">Raka</span></span>
+              <span class="hero__line hero__line--amp"><span class="hero__amp" aria-hidden="true">&amp;</span> <span class="hero__line-inner" data-bind="couple.bride.short">Salma</span></span>
+            </h1>
+            <div class="hero__foot">
+              <p class="hero__lede" data-bind="couple.lede">Dengan nama Allah, kami mengundang Anda menyaksikan janji suci kami.</p>
+              <div class="hero__actions">
+                <a class="btn btn--accent" href="#acara" data-magnetic><span>Lihat acara</span><span class="btn__arrow" aria-hidden="true">↗</span></a>
+                <a class="link-line" href="#doa" data-magnetic><span>Kirim doa</span></a>
+              </div>
+            </div>
+          </div>
+          <aside class="hero__visual" data-botanical-scene>
+            <div class="hero__call" lang="ar" dir="rtl">{{cal:sakan}}</div>
+            <div class="hero__garden">
+              <div class="hero__rosette rosette" aria-hidden="true"></div>
+              {{bot:hero}}
+              <canvas class="hero__petals" data-petals aria-hidden="true"></canvas>
+            </div>
+            <p class="hero__date"><span class="meta">Save the date</span><span data-bind="couple.dateLabel">Sabtu, 12 Juni 2027</span></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="covenant" id="perjanjian" aria-labelledby="covenant-title" data-tone="dark" data-scene="02" data-scene-name="Perjanjian">
+      <div class="covenant__vine covenant__vine--left" aria-hidden="true">{{bot:vine_left}}</div>
+      <div class="covenant__vine covenant__vine--right" aria-hidden="true">{{bot:vine_right}}</div>
+      <div class="covenant__kinetic" aria-hidden="true" data-covenant-word>PERJANJIAN — PERJANJIAN — PERJANJIAN</div>
+      <div class="container covenant__inner">
+        <header class="covenant__head">
+          <p class="section-tag meta"><span class="section-tag__num">02</span><span class="section-tag__line" aria-hidden="true"></span><span>Perjanjian</span></p>
+          <h2 class="covenant__title" id="covenant-title" data-kinetic="chars">
+            <span class="k-line">Perjanjian</span>
+            <span class="k-line k-line--indent">yang <span class="accent">menenangkan</span></span>
+          </h2>
+        </header>
+        <div class="covenant__grid">
+          <div class="covenant__verse">
+            <div class="covenant__ayat" lang="ar" dir="rtl">
+              {{cal:ayat_1}}
+              {{cal:ayat_2}}
+            </div>
+            <p class="covenant__translation">Dan di antara tanda-tanda kekuasaan-Nya, Dia menciptakan untukmu pasangan dari jenismu sendiri agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda bagi kaum yang berpikir. <span class="covenant__ref meta">Q.S. Ar-Rum: 21</span></p>
+          </div>
+          <figure class="covenant__stanza">
+            <blockquote>
+              <p class="stanza__line"><span>Wahai penenteram jiwa</span></p>
+              <p class="stanza__line"><span>dan tempat berlindungnya,</span></p>
+              <p class="stanza__line"><span>dengan halal-Nya Allah</span></p>
+              <p class="stanza__line"><span>kita dipersatukan.</span></p>
+            </blockquote>
+            <figcaption class="meta">Dari nasheed <cite>Ya Sakan An-Nafs</cite></figcaption>
+          </figure>
+        </div>
+        <div class="covenant__progress" aria-hidden="true">
+          <span class="meta">02</span>
+          <span class="covenant__rail"><span data-covenant-bar></span></span>
+          <span class="meta">Ar-Rum 21</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="mempelai" id="mempelai" aria-labelledby="mempelai-title" data-tone="light" data-scene="03" data-scene-name="Mempelai">
+      <div class="mempelai__ghost" aria-hidden="true" data-velocity-word>MAWADDAH</div>
+      <div class="container">
+        <header class="section-head mempelai__head">
+          <p class="section-tag meta" data-reveal><span class="section-tag__num">03</span><span class="section-tag__line" aria-hidden="true"></span><span>Mempelai</span></p>
+          <h2 id="mempelai-title" data-kinetic="chars">
+            <span class="k-line">Dua nama,</span>
+            <span class="k-line k-line--indent">satu doa</span>
+          </h2>
+          <p class="lead" data-reveal>Dengan izin Allah, kami menyatukan dua keluarga dalam satu janji.</p>
+        </header>
+        <div class="mempelai__body">
+          <div class="mempelai__stage" data-wipe>
+            <div class="mempelai__rosette rosette" aria-hidden="true"></div>
+            {{bot:mempelai}}
+            <div class="mempelai__center" lang="ar" dir="rtl">{{cal:mawaddah}}</div>
+          </div>
+          <div class="mempelai__names">
+            <article class="mempelai__person" data-reveal>
+              <span class="mempelai__index meta">01 / Mempelai pria</span>
+              <h3 data-bind="couple.groom.full">Raka Dhiyaulhaq</h3>
+              <p data-bind="couple.groom.parents">Putra dari Bapak H. Ahmad Suryadi dan Ibu Hj. Siti Marwah</p>
+            </article>
+            <article class="mempelai__person" data-reveal>
+              <span class="mempelai__index meta">02 / Mempelai wanita</span>
+              <h3 data-bind="couple.bride.full">Salma Nur Aisyah</h3>
+              <p data-bind="couple.bride.parents">Putri dari Bapak dr. Hilman Fauzan dan Ibu Ratna Dewi</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="oaths" id="janji" aria-label="Tiga doa: sakinah, mawaddah, rahmah" data-tone="dark" data-scene="04" data-scene-name="Tiga doa">
+      <div class="oaths__stage">
+        <div class="oaths__track" data-oaths-track>
+          <article class="oath oath--sakinah">
+            <div class="oath__meta meta"><span>04.1</span><span>Tiga doa</span></div>
+            <div class="oath__index" aria-hidden="true">01</div>
+            <div class="oath__cal" lang="ar" dir="rtl">{{cal:sakinah}}</div>
+            <h2 class="oath__word" data-oath-word>Sakinah</h2>
+            <p class="oath__meaning">Ketenangan yang membuat hati pulang.</p>
+            <div class="oath__sprig" aria-hidden="true">{{bot:sprig}}</div>
+          </article>
+          <article class="oath oath--mawaddah oath--flip">
+            <div class="oath__meta meta"><span>04.2</span><span>Tiga doa</span></div>
+            <div class="oath__index" aria-hidden="true">02</div>
+            <div class="oath__cal" lang="ar" dir="rtl">{{cal:mawaddah}}</div>
+            <h2 class="oath__word" data-oath-word>Mawaddah</h2>
+            <p class="oath__meaning">Kasih yang tumbuh setiap hari.</p>
+            <div class="oath__sprig" aria-hidden="true">{{bot:sprig}}</div>
+          </article>
+          <article class="oath oath--rahmah">
+            <div class="oath__meta meta"><span>04.3</span><span>Tiga doa</span></div>
+            <div class="oath__index" aria-hidden="true">03</div>
+            <div class="oath__cal" lang="ar" dir="rtl">{{cal:rahmah}}</div>
+            <h2 class="oath__word" data-oath-word>Rahmah</h2>
+            <p class="oath__meaning">Sayang yang meneduhkan langkah.</p>
+            <div class="oath__sprig" aria-hidden="true">{{bot:sprig}}</div>
+          </article>
+          <article class="oath oath--coda">
+            <div class="oath__meta meta"><span>04.4</span><span>Penutup</span></div>
+            <p class="oath__coda-line"><span class="oath__coda-seg">Dengan halal-Nya Allah</span><span class="oath__coda-seg">kita dipersatukan.</span></p>
+            <p class="oath__credit">Dari nasheed <cite>Ya Sakan An-Nafs</cite>, Dr. Muhammad Maghawri</p>
+            <div class="oath__sprig" aria-hidden="true">{{bot:sprig}}</div>
+          </article>
+        </div>
+        <div class="oaths__progress" aria-hidden="true"><span class="oaths__progress-bar" data-oaths-progress></span></div>
+        <div class="oaths__foot container meta" aria-hidden="true"><span>04 — Tiga doa</span><span>Gulir horizontal</span></div>
+      </div>
+    </section>
+
+    <section class="acara" id="acara" aria-labelledby="acara-title" data-tone="light" data-scene="05" data-scene-name="Acara">
+      <div class="container">
+        <header class="section-head acara__head">
+          <p class="section-tag meta" data-reveal><span class="section-tag__num">05</span><span class="section-tag__line" aria-hidden="true"></span><span>Acara</span></p>
+          <div class="acara__title-row">
+            <h2 id="acara-title" data-kinetic="chars">
+              <span class="k-line">Akad &amp;</span>
+              <span class="k-line k-line--indent">walimah</span>
+            </h2>
+            <p class="lead" data-reveal>Dua acara dalam satu hari yang kami nantikan kehadirannya.</p>
+          </div>
+        </header>
+        <div class="acara__date-row" data-reveal>
+          <p class="acara__date"><time datetime="2027-06-12" data-bind="couple.dateNumeric" data-bind-attr="datetime:couple.dateISO">12.06.2027</time></p>
+          <p class="acara__date-meta meta"><span>Sabtu</span><span>Jakarta Selatan</span><span>WIB / GMT+7</span></p>
+        </div>
+        <div class="acara__grid">
+          <div class="acara__schedule">
+            <article class="event" data-event="akad" data-reveal>
+              <div class="event__head"><span class="event__num meta">A / 01</span><p class="event__time meta" data-bind="events.akad.timeLabel">09.00 sampai 10.30 WIB</p></div>
+              <h3 class="event__name" data-bind="events.akad.label">Akad nikah</h3>
+              <p class="event__venue" data-bind="events.akad.venue">Masjid Agung Al-Azhar</p>
+              <p class="event__address" data-bind="events.akad.address">Jl. Sisingamangaraja, Kebayoran Baru, Jakarta Selatan</p>
+              <div class="event__actions">
+                <button type="button" class="btn btn--line btn--sm" data-ics="akad" data-magnetic>Simpan ke kalender</button>
+                <a class="link-line" href="https://www.google.com/maps/search/?api=1&amp;query=Masjid+Agung+Al-Azhar%2C+Jl.+Sisingamangaraja%2C+Jakarta+Selatan" target="_blank" rel="noopener noreferrer" data-bind-href="events.akad.directionsUrl">Petunjuk arah<span class="visually-hidden"> ke lokasi akad, membuka tab baru</span></a>
+              </div>
+            </article>
+            <article class="event" data-event="walimah" data-reveal>
+              <div class="event__head"><span class="event__num meta">B / 02</span><p class="event__time meta" data-bind="events.walimah.timeLabel">11.00 sampai 14.00 WIB</p></div>
+              <h3 class="event__name" data-bind="events.walimah.label">Walimah</h3>
+              <p class="event__venue" data-bind="events.walimah.venue">Balai Kartini</p>
+              <p class="event__address" data-bind="events.walimah.address">Jl. Gatot Subroto, Jakarta Selatan</p>
+              <div class="event__actions">
+                <button type="button" class="btn btn--line btn--sm" data-ics="walimah" data-magnetic>Simpan ke kalender</button>
+                <a class="link-line" href="https://www.google.com/maps/search/?api=1&amp;query=Balai+Kartini%2C+Jl.+Gatot+Subroto%2C+Jakarta+Selatan" target="_blank" rel="noopener noreferrer" data-bind-href="events.walimah.directionsUrl">Petunjuk arah<span class="visually-hidden"> ke lokasi walimah, membuka tab baru</span></a>
+              </div>
+            </article>
+          </div>
+          <figure class="acara__map" data-map data-reveal>
+            <div class="acara__map-tabs" role="tablist" aria-label="Pilih lokasi acara">
+              <span class="map-tabs__ink" data-map-ink aria-hidden="true"></span>
+              <button class="map-tab is-active" type="button" role="tab" id="map-tab-akad" aria-selected="true" aria-controls="map-panel" tabindex="0" data-map-tab="akad" data-bind="events.akad.label">Akad nikah</button>
+              <button class="map-tab" type="button" role="tab" id="map-tab-walimah" aria-selected="false" aria-controls="map-panel" tabindex="-1" data-map-tab="walimah" data-bind="events.walimah.label">Walimah</button>
+            </div>
+            <div class="acara__map-frame" id="map-panel" data-wipe role="tabpanel" aria-labelledby="map-tab-akad" data-map-panel>
+              <div class="acara__map-fallback" aria-hidden="true">
+                <span class="meta">Peta Google</span>
+                <span class="acara__map-fallback-name">Masjid Agung Al-Azhar</span>
+                <span class="meta">Jakarta Selatan</span>
+              </div>
+              <iframe class="acara__map-iframe" data-map-iframe title="Peta Google lokasi Akad nikah" src="https://www.google.com/maps?q=Masjid%20Agung%20Al-Azhar%2C%20Jl.%20Sisingamangaraja%2C%20Jakarta%20Selatan&amp;z=16&amp;hl=id&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+            <figcaption class="meta" data-map-caption>Peta Google untuk Masjid Agung Al-Azhar. Geser peta untuk menjelajah.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="doa" id="doa" aria-labelledby="doa-title" data-tone="dark" data-scene="06" data-scene-name="Doa restu">
+      <div class="doa__hang doa__hang--left" aria-hidden="true">{{bot:hang}}</div>
+      <div class="doa__hang doa__hang--right" aria-hidden="true">{{bot:hang}}</div>
+      <div class="container">
+        <header class="section-head doa__head">
+          <p class="section-tag meta" data-reveal><span class="section-tag__num">06</span><span class="section-tag__line" aria-hidden="true"></span><span>Doa restu</span></p>
+          <div class="doa__title-row">
+            <div>
+              <p class="doa__arabic arabic-display" lang="ar" dir="rtl" data-bind="arabic.doaTitle">الدعاء</p>
+              <h2 id="doa-title" data-kinetic="chars">
+                <span class="k-line">Doa</span>
+                <span class="k-line k-line--indent">restu</span>
+              </h2>
+            </div>
+            <div class="doa__intro" data-reveal>
+              <p class="doa__lead">Titipkan doa untuk hari baru kami.</p>
+              <p class="doa__arabic-line arabic-body" lang="ar" dir="rtl" data-bind="arabic.doaLine">نسأل الله أن يجمع بينكما على خير</p>
+            </div>
+          </div>
+        </header>
+        <div class="doa__grid">
+          <div class="doa__form-wrap" data-reveal>
+            <form class="doa-form" id="rsvp-form" novalidate data-endpoint="">
+              <div class="form-field">
+                <label for="name">Nama</label>
+                <input id="name" name="name" type="text" autocomplete="name" maxlength="40" required aria-describedby="name-error" placeholder="Nama Anda">
+                <p class="field__error" id="name-error" data-error-for="name"></p>
+              </div>
+              <fieldset class="form-field form-field--choice">
+                <legend>Kehadiran</legend>
+                <div class="choices">
+                  <label class="choice">
+                    <input type="radio" name="attendance" value="Hadir" checked>
+                    <span class="choice__dot" aria-hidden="true"></span>
+                    <span>Hadir</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="attendance" value="Belum pasti">
+                    <span class="choice__dot" aria-hidden="true"></span>
+                    <span>Belum pasti</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="attendance" value="Tidak hadir">
+                    <span class="choice__dot" aria-hidden="true"></span>
+                    <span>Tidak hadir</span>
+                  </label>
+                </div>
+              </fieldset>
+              <div class="form-field">
+                <label for="message">Ucapan dan doa</label>
+                <textarea id="message" name="message" rows="3" maxlength="280" required aria-describedby="message-error" placeholder="Tulis doa untuk Raka dan Salma"></textarea>
+                <p class="field__error" id="message-error" data-error-for="message"></p>
+              </div>
+              <div class="doa-form__foot">
+                <button class="btn btn--accent" type="submit" data-magnetic><span>Kirim doa</span><span class="btn__arrow" aria-hidden="true">↗</span></button>
+                <p class="doa-form__status" role="status" aria-live="polite" data-form-status></p>
+              </div>
+            </form>
+          </div>
+          <div class="doa__stream" data-reveal>
+            <h3 class="doa__stream-title">Doa yang sudah singgah</h3>
+            <div class="wishes" id="wishes">
+              <article class="wish" data-seed-wish>
+                <svg class="wish__mark" viewBox="0 0 26 12" aria-hidden="true" focusable="false"><path d="M1 10C7 2 15 1 25 3 18 10 8 13 1 10Z" fill="none" stroke="currentColor" stroke-width=".9"></path><path d="M4 9C9 6 15 4 22 4" fill="none" stroke="currentColor" stroke-width=".55" stroke-opacity=".5"></path></svg>
+                <p class="wish__text">Semoga rumah tangga kalian menjadi tempat paling tenang untuk pulang.</p>
+                <footer class="wish__meta"><span class="wish__name">Keluarga Suryadi</span><span class="wish__note">Hadir</span></footer>
+              </article>
+              <article class="wish" data-seed-wish>
+                <svg class="wish__mark" viewBox="0 0 26 12" aria-hidden="true" focusable="false"><path d="M1 10C7 2 15 1 25 3 18 10 8 13 1 10Z" fill="none" stroke="currentColor" stroke-width=".9"></path><path d="M4 9C9 6 15 4 22 4" fill="none" stroke="currentColor" stroke-width=".55" stroke-opacity=".5"></path></svg>
+                <p class="wish__text">Tumbuh bersama dalam doa, saling menjaga dalam sabar.</p>
+                <footer class="wish__meta"><span class="wish__name">Nadia &amp; Fikri</span><span class="wish__note">Hadir</span></footer>
+              </article>
+              <article class="wish" data-seed-wish>
+                <svg class="wish__mark" viewBox="0 0 26 12" aria-hidden="true" focusable="false"><path d="M1 10C7 2 15 1 25 3 18 10 8 13 1 10Z" fill="none" stroke="currentColor" stroke-width=".9"></path><path d="M4 9C9 6 15 4 22 4" fill="none" stroke="currentColor" stroke-width=".55" stroke-opacity=".5"></path></svg>
+                <p class="wish__text">Barakallahu lakuma wa baraka ‘alaikuma wa jama‘a bainakuma fi khair.</p>
+                <footer class="wish__meta"><span class="wish__name">Rahmat Hidayat</span><span class="wish__note">Hadir</span></footer>
+              </article>
+              <article class="wish" data-seed-wish>
+                <svg class="wish__mark" viewBox="0 0 26 12" aria-hidden="true" focusable="false"><path d="M1 10C7 2 15 1 25 3 18 10 8 13 1 10Z" fill="none" stroke="currentColor" stroke-width=".9"></path><path d="M4 9C9 6 15 4 22 4" fill="none" stroke="currentColor" stroke-width=".55" stroke-opacity=".5"></path></svg>
+                <p class="wish__text">Cinta yang tenang, rumah yang penuh cahaya.</p>
+                <footer class="wish__meta"><span class="wish__name">Sekar &amp; Bima</span><span class="wish__note">Belum pasti</span></footer>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="penutup" data-tone="dark" data-scene="07" data-scene-name="Penutup">
+    <div class="footer__sprig footer__sprig--left" aria-hidden="true">{{bot:footer}}</div>
+    <div class="footer__sprig footer__sprig--right" aria-hidden="true">{{bot:footer}}</div>
+    <div class="container footer__inner">
+      <p class="section-tag meta"><span class="section-tag__num">07</span><span class="section-tag__line" aria-hidden="true"></span><span>Penutup</span></p>
+      <div class="footer__cal" lang="ar" dir="rtl">{{cal:barak_full}}</div>
+      <p class="footer__arabic arabic-body" lang="ar" dir="rtl" data-bind="arabic.barakah">بارك الله لكما وبارك عليكما وجمع بينكما في خير</p>
+      <p class="footer__translation">Semoga Allah memberkahi kalian berdua, dan mengumpulkan kalian dalam kebaikan.</p>
+      <p class="footer__names"><span data-bind="couple.groom.short">Raka</span><span class="footer__amp" aria-hidden="true">&amp;</span><span data-bind="couple.bride.short">Salma</span></p>
+      <div class="footer__base">
+        <p class="meta" data-bind="couple.dateLabel">Sabtu, 12 Juni 2027</p>
+        <p class="meta">Nasheed: <cite>Ya Sakan An-Nafs</cite>, Dr. Muhammad Maghawri</p>
+        <a class="link-line" href="#hero" data-top data-magnetic>Kembali ke atas <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="scene-tag meta" aria-hidden="true"><span class="scene-tag__dot"></span><span data-scene-tag>01 — Pembuka</span></div>
+
+  <div class="hud" data-hud data-state="idle">
+    <button class="hud__btn" type="button" aria-label="Siapkan nasheed" aria-pressed="false" data-audio-toggle>
+      <span class="hud__label" aria-hidden="true">Nasheed</span>
+      <svg class="hud__wave" viewBox="0 0 42 28" aria-hidden="true" focusable="false">
+        <path class="hud__bar" d="M5 2V26"></path>
+        <path class="hud__bar" d="M11 2V26"></path>
+        <path class="hud__bar" d="M17 2V26"></path>
+        <path class="hud__bar" d="M23 2V26"></path>
+        <path class="hud__bar" d="M29 2V26"></path>
+        <path class="hud__bar" d="M35 2V26"></path>
+      </svg>
+    </button>
+    <p class="visually-hidden" role="status" aria-live="polite" data-audio-status></p>
+  </div>
+  <div id="yt-player" class="yt-player" aria-hidden="true"></div>
+
+  <div class="veil" data-veil aria-hidden="true">
+    <span class="veil__panel veil__panel--ink"></span>
+    <span class="veil__panel veil__panel--accent"></span>
+    <span class="veil__panel veil__panel--paper"></span>
+    <span class="veil__label" data-veil-label></span>
+  </div>
+
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/content.js" defer></script>
+  <script src="assets/js/audio.js" defer></script>
+  <script src="assets/js/calligraphy.js" defer></script>
+  <script src="assets/js/botanicals.js" defer></script>
+  <script src="assets/js/petals.js" defer></script>
+  <script src="assets/js/field.js" defer></script>
+  <script src="assets/js/kinetic.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

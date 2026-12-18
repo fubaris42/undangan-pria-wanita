@@ -1,0 +1,31 @@
+[
+ {
+  "shape": "Mihrab Garden, threshold-and-pin editorial scroll",
+  "theme": "custom",
+  "axes": "light/roman-serif/cool",
+  "hero": "Stage, arch garden on the right with names on the left",
+  "nav": "edge-aligned wordmark and four quiet links, mobile panel under 960px",
+  "footer": "letter close, Barakallahu Lakuma over names and credits",
+  "imagery": "no photographs; bespoke hairline SVG botanicals, Diwani vector calligraphy, schematic map",
+  "photos": 0,
+  "entry": "v2.0.0",
+  "fingerprint": "custom",
+  "sections": [
+   "threshold",
+   "hero",
+   "covenant-pinned",
+   "mempelai-monogram",
+   "interlude-statement",
+   "acara-schedule-map",
+   "doa-form-wishes",
+   "footer-letter"
+  ],
+  "signature": "living three-depth hairline mihrab garden with pen-drawn Diwani calligraphy",
+  "waived": [
+   "80"
+  ],
+  "prompt": "hyper-refined editorial sacred Islamic digital wedding invitation, zero raster, bespoke SVG botanicals and Diwani calligraphy, GSAP + Lenis, hidden YouTube nasheed, RSVP and wishes",
+  "date": "2026-12-17",
+  "mode": "build"
+ }
+]
