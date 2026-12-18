@@ -17,9 +17,17 @@ QA shortcut: append `?opened=1` to skip the first-visit threshold overlay. The t
 
 Guest personalisation: append an editable query string to the link — `?kepada=Nama%20Tamu` (also accepts `?to=`, `?nama=`, `?untuk=`). The name appears as "Kepada Yth." on the cover and in the hero; without it the fallback is "Bapak/Ibu/Saudara/i". Example: `https://fubaris42.github.io/undangan-pria-wanita/?kepada=Bapak%20Budi%20Santoso`.
 
-## Deploy (GitHub Pages)
+## Deploy
 
-The site is published at https://fubaris42.github.io/undangan-pria-wanita/ from the `main` branch root. Every push to `main` is served as-is — there is no build step, and `.nojekyll` disables Jekyll processing.
+**GitHub Pages** — https://fubaris42.github.io/undangan-pria-wanita/ is served from the `main` branch root. Every push to `main` deploys as-is — there is no build step, and `.nojekyll` disables Jekyll processing.
+
+**Cloudflare Workers (static assets)** — https://undangan-pernikahan.fubar3-14is42.workers.dev/ is served from the same files:
+
+```bash
+wrangler deploy
+```
+
+`wrangler.jsonc` names the worker and points `assets.directory` at the repo root; `.assetsignore` keeps dev files (`.git`, `src/`, `scripts/`, docs, config) out of the upload so only the site is public.
 
 ## What is on the page
 

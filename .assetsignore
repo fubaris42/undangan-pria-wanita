@@ -1,0 +1,10 @@
+.git
+.gitignore
+.wrangler
+.nojekyll
+src
+scripts
+README.md
+THIRD_PARTY_NOTICES.md
+wrangler.jsonc
+.assetsignore
