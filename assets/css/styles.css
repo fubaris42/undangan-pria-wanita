@@ -3373,18 +3373,20 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
   .hero__visual {
     order: 2;
     justify-self: center;
-    flex-direction: row;
-    align-items: flex-end;
-    gap: 16px;
-    max-width: 520px;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    max-width: 420px;
     width: 100%;
   }
   .hero__call {
-    flex: 0 0 46%;
-    margin: 0;
+    flex: none;
+    width: min(68vw, 300px);
+    margin: 0 auto;
   }
   .hero__garden {
-    flex: 1 1 auto;
+    flex: none;
+    width: 100%;
     min-width: 0;
   }
   .hero__date {

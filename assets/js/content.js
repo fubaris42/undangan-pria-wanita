@@ -77,14 +77,16 @@
         label: "Akad nikah",
         title: "Akad Nikah Tri Widiyanto & Tri Widiyaningsih",
         timeLabel: "Rabu Pon, 6 Januari 2027",
-        venue: "Banjarnegara, Jawa Tengah",
-        address: "",
+        venue: "Kediaman Bpk. H. Misdi Mujianto",
+        address: "Pesayangan, Penanggungan, Wanayasa, Banjarnegara",
+        hosts: "Bersama Ibu Hj. Partiah dan keluarga besar",
         /* All-day event: start is the date itself, end is exclusive (next day). */
         allDay: true,
         start: "2027-01-06",
         end: "2027-01-07",
         /* Used for the Google Maps embed and the "Petunjuk arah" link. */
         mapQuery: "-7.1911431, 109.8053737",
+        directionsUrl: "https://maps.app.goo.gl/eJQ1yq5PYL1cX8Qx6?g_st=aw",
         filename: "akad-tri-widiyanto-tri-widiyaningsih-20270106.ics",
         uid: "akad-20270106@undangan.local",
         description: "Akad nikah Tri Widiyanto dan Tri Widiyaningsih. Mohon doa restu."

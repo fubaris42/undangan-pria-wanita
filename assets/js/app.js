@@ -1002,7 +1002,7 @@
     var iframe = $("[data-map-iframe]", map);
     var panel = $("[data-map-panel]", map);
     var caption = $("[data-map-caption]", map);
-    if (!tabs.length || !iframe) return;
+    if (!iframe) return;
     var currentUrl = "";
 
     function embedUrl(event) {
@@ -1010,6 +1010,17 @@
       if (event.embedUrl) return event.embedUrl;
       var query = event.mapQuery || [event.venue, event.address].filter(Boolean).join(", ");
       return "https://www.google.com/maps?q=" + encodeURIComponent(query) + "&z=16&hl=id&output=embed";
+    }
+
+    if (!tabs.length) {
+      var singleKey = map.getAttribute("data-map-event") || Object.keys(cfg.events)[0];
+      var single = cfg.events[singleKey];
+      if (!single) return;
+      var singleUrl = embedUrl(single);
+      if (singleUrl) iframe.src = singleUrl;
+      iframe.title = "Peta Google lokasi " + (single.venue || single.label || "acara");
+      if (caption) caption.textContent = "Peta Google untuk " + (single.venue || single.label) + ". Geser peta untuk menjelajah.";
+      return;
     }
 
     function select(key, focusTab, animate) {

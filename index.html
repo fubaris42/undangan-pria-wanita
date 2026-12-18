@@ -275,11 +275,12 @@
             <article class="event" data-event="akad" data-reveal>
               <div class="event__head"><span class="event__num meta">A / 01</span><p class="event__time meta" data-bind="events.akad.timeLabel">Rabu Pon, 6 Januari 2027</p></div>
               <h3 class="event__name" data-bind="events.akad.label">Akad nikah</h3>
-              <p class="event__venue" data-bind="events.akad.venue">Banjarnegara, Jawa Tengah</p>
-              <p class="event__address" data-bind="events.akad.address"></p>
+              <p class="event__venue" data-bind="events.akad.venue">Kediaman Bpk. H. Misdi Mujianto</p>
+              <p class="event__address" data-bind="events.akad.address">Pesayangan, Penanggungan, Wanayasa, Banjarnegara</p>
+              <p class="event__hosts" data-bind="events.akad.hosts">Bersama Ibu Hj. Partiah dan keluarga besar</p>
               <div class="event__actions">
                 <button type="button" class="btn btn--line btn--sm" data-ics="akad" data-magnetic>Simpan ke kalender</button>
-                <a class="link-line" href="https://www.google.com/maps/search/?api=1&amp;query=-7.1911431%2C109.8053737" target="_blank" rel="noopener noreferrer" data-bind-href="events.akad.directionsUrl">Petunjuk arah<span class="visually-hidden"> ke lokasi akad, membuka tab baru</span></a>
+                <a class="link-line" href="https://maps.app.goo.gl/eJQ1yq5PYL1cX8Qx6?g_st=aw" target="_blank" rel="noopener noreferrer" data-bind-href="events.akad.directionsUrl">Petunjuk arah<span class="visually-hidden"> ke lokasi akad, membuka tab baru</span></a>
               </div>
             </article>
             <article class="event" data-event="syukuran" data-reveal>
@@ -294,21 +295,16 @@
               </div>
             </article>
           </div>
-          <figure class="acara__map" data-map data-reveal>
-            <div class="acara__map-tabs" role="tablist" aria-label="Pilih lokasi acara">
-              <span class="map-tabs__ink" data-map-ink aria-hidden="true"></span>
-              <button class="map-tab is-active" type="button" role="tab" id="map-tab-akad" aria-selected="true" aria-controls="map-panel" tabindex="0" data-map-tab="akad" data-bind="events.akad.label">Akad nikah</button>
-              <button class="map-tab" type="button" role="tab" id="map-tab-syukuran" aria-selected="false" aria-controls="map-panel" tabindex="-1" data-map-tab="syukuran" data-bind="events.syukuran.label">Syukuran</button>
-            </div>
-            <div class="acara__map-frame" id="map-panel" data-wipe role="tabpanel" aria-labelledby="map-tab-akad" data-map-panel>
+          <figure class="acara__map" data-map data-map-event="akad" data-reveal>
+            <div class="acara__map-frame" id="map-panel" data-wipe data-map-panel>
               <div class="acara__map-fallback" aria-hidden="true">
                 <span class="meta">Peta Google</span>
-                <span class="acara__map-fallback-name">Banjarnegara</span>
-                <span class="meta">Jawa Tengah</span>
+                <span class="acara__map-fallback-name">Kediaman Bpk. H. Misdi Mujianto</span>
+                <span class="meta">Pesayangan, Banjarnegara</span>
               </div>
-              <iframe class="acara__map-iframe" data-map-iframe title="Peta Google lokasi Akad nikah" src="https://www.google.com/maps?q=-7.1911431%2C109.8053737&amp;z=16&amp;hl=id&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+              <iframe class="acara__map-iframe" data-map-iframe title="Peta Google lokasi acara" src="https://www.google.com/maps?q=-7.1911431%2C109.8053737&amp;z=16&amp;hl=id&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
             </div>
-            <figcaption class="meta" data-map-caption>Peta Google untuk Banjarnegara, Jawa Tengah. Geser peta untuk menjelajah.</figcaption>
+            <figcaption class="meta" data-map-caption>Peta Google untuk Kediaman Bpk. H. Misdi Mujianto. Geser peta untuk menjelajah.</figcaption>
           </figure>
         </div>
       </div>
