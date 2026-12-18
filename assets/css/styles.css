@@ -628,11 +628,21 @@ main,
 
 /* -------------------------------------------------------------------- hud -- */
 
-.hud {
+.scene-bar {
   position: fixed;
-  left: calc(var(--gutter) + 176px);
+  left: var(--gutter);
   bottom: 24px;
   z-index: var(--z-hud);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - var(--gutter) * 2);
+  pointer-events: none;
+}
+
+.hud {
+  pointer-events: auto;
 }
 
 .hud__btn {
@@ -1378,10 +1388,6 @@ main,
 /* ----------------------------------------------------------- scene / tag -- */
 
 .scene-tag {
-  position: fixed;
-  left: var(--gutter);
-  bottom: 24px;
-  z-index: var(--z-hud);
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -3283,7 +3289,7 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
   .scene-tag {
     display: none;
   }
-  .hud {
+  .scene-bar {
     left: auto;
     right: var(--gutter);
   }
@@ -3361,8 +3367,7 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
     flex-direction: column;
     align-items: flex-start;
   }
-  .hud {
-    left: auto;
+  .scene-bar {
     right: 16px;
     bottom: 16px;
   }
