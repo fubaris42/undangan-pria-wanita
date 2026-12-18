@@ -62,7 +62,7 @@
     gift: {
       bank: "BRI",
       accountNumber: "0004 0103 0557 532",
-      accountNumberRaw: "0004010305577532",
+      accountNumberRaw: "000401030557532",
       accountName: "TRI WIDIYANINGSIH"
     },
     credit: "Otong",
