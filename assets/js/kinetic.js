@@ -122,7 +122,7 @@
     var lines = $all(".hero__line-inner");
     var amp = $(".hero__amp");
     if (!lines.length) return;
-    gsap.set(lines, { yPercent: 118, skewY: 2.6 });
+    gsap.set(lines, { yPercent: 180, skewY: 2.6 });
     if (amp) gsap.set(amp, { yPercent: 140, opacity: 0, rotate: -10 });
     tl.to(lines, { yPercent: 0, skewY: 0, duration: 1.3, stagger: 0.1, ease: "expo.out" }, at || 0);
     if (amp) {
