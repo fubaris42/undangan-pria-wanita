@@ -1,7 +1,7 @@
 /* ==========================================================================
    EDIT THIS FILE FIRST.
-   Names, parents, dates, venues, addresses, map links, contact person and
-   gift details all live here. The page binds to these values on load, so
+   Names, parents, dates, venues, addresses, map links and gift details all
+   live here. The page binds to these values on load, so
    changing them here updates the site without touching HTML.
    (Search engines and no-JS visitors see the fallback copy in src/index.html.)
    ========================================================================== */
@@ -59,11 +59,6 @@
     /* Shown at the bottom of the invitation */
     mapsUrl: "https://maps.app.goo.gl/eJQ1yq5PYL1cX8Qx6?g_st=aw",
     mapsLabel: "Pesayangan, Penanggungan, Wanayasa, Banjarnegara",
-    contact: {
-      name: "Tri Widi",
-      phone: "+62 857-1296-8113",
-      whatsappUrl: "https://wa.me/6285712968113"
-    },
     gift: {
       bank: "BRI",
       accountNumber: "0004 0103 0557 532",

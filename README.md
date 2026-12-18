@@ -29,7 +29,7 @@ The site is published at https://fubaris42.github.io/undangan-pria-wanita/ from 
 4. **03 — Mempelai** — the rosette inside an almond-and-dot ring, surrounded by orchid, jasmine, olive, and eucalyptus sprays, with a central *mawaddah* calligraphy draw and both names, parents, and villages.
 5. **04 — Tiga doa** — pinned horizontal panels for *Sakinah*, *Mawaddah*, and *Rahmah*, each with its own calligraphy draw and letter animation, ending on the coda "Dengan halal-Nya Allah kita dipersatukan." Below 60.01rem (and under reduced motion) the panels stack vertically.
 6. **05 — Acara** — Akad Nikah on Rabu Pon, 6 Januari 2027 and Syukuran on 3–5 Januari 2027 at Kediaman Bpk. H. Misdi Mujianto, Pesayangan, Penanggungan, Wanayasa, Banjarnegara; two event rows with all-day `.ics` calendar export, Google Maps direction links, and a tabbed Google Maps embed for Akad / Syukuran with a FLIP-animated tab ink, a clip wipe between maps, and a schematic fallback card.
-7. **06 — Penutup** — *Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair* drawn in Diwani, translation, names, three info cards (Lokasi with Google Maps link, Kontak person with WhatsApp link, Amplop digital BRI with a copy-account-number button), date, nasheed credit, and "Made with love by Otong".
+7. **06 — Penutup** — *Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair* drawn in Diwani, translation, names, two info cards (Lokasi with Google Maps link, Amplop digital BRI with a copy-account-number button), date, nasheed credit, and "Made with love by Otong".
 
 ## Design and motion system
 
@@ -48,7 +48,7 @@ src/generated/*.json        generated calligraphy and botanicals
 assets/css/styles.css       design tokens, layout, motion, reduced-motion rules
 assets/fonts/*.woff2        self-hosted Cormorant Garamond, Plus Jakarta Sans, DM Mono,
                             Al-Diwani Al-Majd, Samt 7017
-assets/js/content.js        editable facts: couple, events, .ics, maps, contact, gift, audio
+assets/js/content.js        editable facts: couple, events, .ics, maps, gift, audio
 assets/js/audio.js          hidden YouTube player, 1.5 s fades, HUD cadence
 assets/js/calligraphy.js    stroke-dashoffset pen-mask + contour engine
 assets/js/botanicals.js     hero sway, pointer + scroll-velocity parallax
@@ -80,14 +80,14 @@ bash scripts/build_all.sh
 
 - Couple names, parents, and villages (`couple`), date labels, page title, and meta description.
 - Events (`events.akad`, `events.syukuran`): label, date label, venue, address, hosts, `mapQuery` (Google Maps embed and directions), optional `directionsUrl`, and `.ics` metadata. Both current events are all-day (`allDay: true`, `start`/`end` as `YYYY-MM-DD` with an exclusive end date). For a timed event set `allDay: false` and use ISO datetimes with UTC offset, e.g. `2027-01-06T09:00:00+07:00`.
-- Footer information: `mapsUrl`, `contact` (name, phone, `whatsappUrl`), `gift` (bank, formatted and raw account numbers, account name), and `credit`.
+- Footer information: `mapsUrl`, `gift` (bank, formatted and raw account numbers, account name), and `credit`.
 - The nasheed is the public YouTube video `Xn4IdApc2CY` by Dr. Mohamed Maghawry. Confirm permission and regional availability with the rights holder before publishing this invitation publicly.
 
-### Guest link, map, contact and gift details
+### Guest link, map and gift details
 
 The guest greeting is read from the link query param (`?kepada=` preferred; `?to=`, `?nama=`, `?untuk=` also accepted), whitespace-collapsed and capped at 80 characters, and rendered as plain text. Both the cover and the hero show it.
 
-The footer "Lokasi" card links to `mapsUrl`; the "Kontak person" card opens WhatsApp via `contact.whatsappUrl`; the "Amplop digital" card shows the bank, account number, and holder with a "Salin nomor rekening" button (Clipboard API with an `execCommand` fallback and a polite live-status message).
+The footer "Lokasi" card links to `mapsUrl`; the "Amplop digital" card shows the bank, account number, and holder with a "Salin nomor rekening" button (Clipboard API with an `execCommand` fallback and a polite live-status message).
 
 ### Soundtrack and HUD
 
@@ -112,7 +112,7 @@ Checked in headless Google Chrome (SwiftShader WebGL) against the local static s
 - Threshold flow: count-up, button enable, click → veil → hero, `inert`/scroll lock release, `sessionStorage` opened flag, audio start, and hero entrance.
 - Navigation: anchor click plays the veil, jumps to the scene top, updates the scene tag, active nav item, and light/dark tone; map tabs switch the ink position, iframe source, title, caption, and panel clip wipe.
 - Guest link: `?kepada=` and `?to=` render the guest name on the cover and hero; the fallback "Bapak/Ibu/Saudara/i" appears when no query is present.
-- Footer details: maps link, WhatsApp link, BRI account number with copy button (Clipboard API / `execCommand` fallback message), and credit line.
+- Footer details: maps link, BRI account number with copy button (Clipboard API / `execCommand` fallback message), and credit line.
 - Calendar export: captured the generated `.ics` blobs for Akad (2027-01-06) and Syukuran (2027-01-03 → 2027-01-06, exclusive end) and checked the all-day fields and CRLF folding.
 - Layout checks from 1440 to 375 px: no horizontal overflow or clipped names, mobile menu toggle, vertical oath fallback, and scene tag / HUD spacing.
 - Reduced-motion emulation: static threshold, no veil/Lenis/pins, all reveals and calligraphy visible, static shader frame.
