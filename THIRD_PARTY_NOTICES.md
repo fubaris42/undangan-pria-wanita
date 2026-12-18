@@ -24,7 +24,7 @@ The WebGL background field (`assets/js/field.js`) is original code written for t
 
 - **Nasheed**: *"Ya Sakan Al-Nafs Wa Ma'manaha"* by Dr. Mohamed Maghawry, video ID `Xn4IdApc2CY` on YouTube. Playback is embedded through the official YouTube IFrame API. No audio file is downloaded, extracted, or redistributed by this project, and the HUD visualiser does not access the audio stream. Confirm the rights holder's permission for public embedding before publishing.
 - **Google Maps**: the Acara section embeds Google Maps via its public `output=embed` endpoint. Map tiles, geocoding, and terms of use are Google's; no map data is redistributed by this project.
-- **Geometric rosette**: `assets/svg/rosette.svg` is a minified adaptation of the supplied `svgs/g913.svg` ornament, used as a low-opacity vector mask. The other supplied ornaments, calligraphy JPGs, and flower photos/AVIF are reference inputs only and are not referenced by the site.
+- **Geometric rosette**: `assets/svg/rosette.svg` is a minified adaptation of a supplied ornament (`svgs/g913.svg`, not redistributed), used as a low-opacity vector mask. The other supplied ornaments, calligraphy JPGs, and flower photos/AVIF were reference inputs only and are not part of this repository.
 - **Botanicals, calligraphy placements, and monogram frame**: generated for this build by the scripts in `scripts/`. Calligraphy phrase paths are outlined from Al-Diwani Al-Majd; the monogram letterforms are outlined from Cormorant Garamond.
 
 ## Content

@@ -15,6 +15,10 @@ There is no bundler or runtime dependency. The site loads GSAP 3.15.1, ScrollTri
 
 QA shortcut: append `?opened=1` to skip the first-visit threshold overlay. The threshold is shown once per browser session otherwise.
 
+## Deploy (GitHub Pages)
+
+The site is published at https://fubaris42.github.io/undangan-pria-wanita/ from the `main` branch root. Every push to `main` is served as-is — there is no build step, and `.nojekyll` disables Jekyll processing.
+
 ## What is on the page
 
 1. **Threshold** — a deep-ink cover with a pen-drawn Diwani *Bismillah*, a 0 to 100% counter, and the "Buka Undangan" button. The reveal runs about 2.5 seconds, then a three-panel veil lifts the cover into the hero.
@@ -52,11 +56,9 @@ assets/js/field.js          WebGL shader background and fallback handling
 assets/js/kinetic.js        text splitting, scramble, velocity distortion, veil, FLIP, magnetism
 assets/js/app.js            threshold, Lenis, ScrollTrigger, scenes, map tabs, RSVP, cursor
 assets/svg/favicon.svg      vector favicon
-assets/svg/rosette.svg      vector rosette derived from svgs/g913.svg
+assets/svg/rosette.svg      vector rosette adapted from a supplied ornament
 assets/vendor/*.min.js      GSAP, ScrollTrigger, Lenis (local copies)
 scripts/                    reproducible generators and requirements
-calligraph/ flowers/ svgs/  supplied reference inputs, not referenced by the page
-.hallmark/                  Hallmark sweep screenshots and build log
 ```
 
 ## Editing the invitation
@@ -107,7 +109,7 @@ Cross-origin YouTube audio samples are not available to the page, so the HUD fol
 - Without JavaScript the threshold is hidden, all calligraphy, botanicals, map, copy, and wishes are visible, and the native form stays in the document (it has no backend without JavaScript).
 - While the threshold is open, the rest of the page is marked `inert` and scrolling is locked. A 7-second inline safety timer prevents the threshold from trapping visitors if a script fails to load.
 - All controls have instant `:focus-visible` rings, 44 px minimum targets, labelled fields, inline errors, a polite live status for form and audio messages, and a skip link.
-- The page has no `<img>` elements with raster sources. The only `url()` images are local SVG paths used as CSS masks. The supplied JPG/AVIF reference files are never requested.
+- The page has no `<img>` elements with raster sources. The only `url()` images are local SVG paths used as CSS masks.
 
 ## Verification
 
