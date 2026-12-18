@@ -1,4 +1,4 @@
-/* Hallmark · shape: "Mihrab / 01", a brutalist-editorial sacred invitation · genre: editorial · theme: custom · job: attend · idea: "A living light field behind an oversized mihrab, where every vow is drawn before it is spoken." · vibe: "bold, sacred, electric, sure" · paper: #F2EEE3 · accent: #FF5A1F · display: Cormorant Garamond 600 · body: Plus Jakarta Sans · mono: DM Mono · hero: oversized two-line names over a hairline arch garden, with a fixed WebGL light field behind every scene · nav: paper veil on scroll, mono micro links with scramble decode · footer: a letter close, Barakallahu Lakuma over giant names · imagery: none but bespoke hairline SVG botanicals, vector petals, Diwani calligraphy and a raw GLSL field; venues use a live Google Maps embed · signature: the hyper-reactive light field + oversized masked kinetic type · axes: light & deep alternating / roman-serif / signal accent · posture: committed · role: invitation to attend, RSVP and calendar · contrast: pass · fold: pass · v3.0.0 */
+/* Hallmark · shape: "Mihrab / 01", a brutalist-editorial sacred invitation · genre: editorial · theme: custom · job: attend · idea: "A living light field behind an oversized mihrab, where every vow is drawn before it is spoken." · vibe: "bold, sacred, electric, sure" · theme: Dark Moss Green · moss: #243326 · alabaster: #F2F0E6 · accent: #E06D46 · display: Cormorant Garamond 600 · body: Plus Jakarta Sans · mono: DM Mono · hero: oversized two-line names over a hairline arch garden, with a fixed WebGL light field behind every scene · nav: paper veil on scroll, mono micro links with scramble decode · footer: a letter close, Barakallahu Lakuma over giant names · imagery: none but bespoke hairline SVG botanicals, vector petals, Diwani calligraphy and a raw GLSL field; venues use a live Google Maps embed · signature: the hyper-reactive light field + oversized masked kinetic type · axes: light & deep alternating / roman-serif / signal accent · posture: committed · role: invitation to attend, RSVP and calendar · contrast: pass · fold: pass · v3.0.0 */
 /* Hallmark · waive 80 · every botanical, drifting petal, calligraphic stroke and shader ribbon is bespoke vector/code built as the requested zero-raster material · the couple requires no photographs, so the field and garden are the picture */
 /* Hallmark · waive 37 · four faces: Al-Diwani Al-Majd calligraphy, Samt 7017 reading lines, Cormorant Garamond display and DM Mono micro metadata join Plus Jakarta Sans body */
 
@@ -62,40 +62,66 @@
 }
 
 :root {
-  /* Palette: every colour on the page resolves here */
-  --color-paper: #F2EEE3;
-  --color-paper-2: #E9E3D4;
-  --color-paper-3: #DDD5C2;
-  --color-ink: #0F1A15;
-  --color-ink-2: #2B3A33;
-  --color-muted: #54655C;
-  --color-sage: #567567;
-  --color-sage-soft: #7E9A8C;
-  --color-sage-mist: #B9CBC1;
-  --color-rule: rgba(15, 26, 21, 0.16);
-  --color-rule-strong: rgba(15, 26, 21, 0.36);
-  --color-accent: #FF5A1F;
-  --color-accent-2: #FFB37A;
-  --color-accent-ink: #101A16;
-  --color-signal-text: #C43C0A;
-  --color-focus: #C43C0A;
+  /* Dark Moss Green: every colour on the page resolves here.
+     dark base #243326 · raised surface #2E4031 · light base #F2F0E6
+     light text #162118 · muted mist #4A5C4D / #A8B8AA · highlight #E06D46 */
+  color-scheme: dark light;
+
+  /* Named primitives for the Dark Moss Green system */
+  --color-moss: #243326;            /* primary dark base */
+  --color-moss-raised: #2E4031;     /* elevated dark surface (deep forest slate) */
+  --color-alabaster: #F2F0E6;       /* light base / primary light text */
+  --color-moss-black: #162118;      /* deep light-mode text */
+  --color-mist-dark: #A8B8AA;       /* muted text on dark */
+  --color-mist-light: #4A5C4D;      /* muted text on light */
+  --color-highlight: #E06D46;       /* burnt terracotta: the single striking accent */
+  --color-highlight-soft: #F3A98C;  /* light terracotta for dark surfaces */
+  --color-highlight-deep: #933818;  /* deep terracotta for text on light */
+
+  /* Semantic aliases (existing components resolve through these) */
+  --color-paper: var(--color-alabaster);
+  --color-paper-2: #EAE6D8;
+  --color-paper-3: #DFDBC9;
+  --color-ink: var(--color-moss-black);
+  --color-ink-2: #2A3A2D;
+  --color-muted: var(--color-mist-light);
+  --color-sage: #4F6557;
+  --color-sage-soft: #7E9585;
+  --color-sage-mist: var(--color-mist-dark);
+  --color-rule: rgba(22, 33, 24, 0.16);
+  --color-rule-strong: rgba(22, 33, 24, 0.38);
+  --color-accent: var(--color-highlight);
+  --color-accent-2: var(--color-highlight-soft);
+  --color-accent-ink: var(--color-moss-black);
+  --color-signal-text: var(--color-highlight-deep);
+  --color-focus: var(--color-highlight-deep);
   --color-on-invert: var(--color-paper);
-  --color-selection: rgba(255, 90, 31, 0.26);
-  --color-deep: #0C1612;
-  --color-deep-2: #12231C;
-  --color-on-deep: #F2EEE3;
-  --color-on-deep-muted: #B4C3BA;
-  --color-on-deep-placeholder: #8C9E94;
-  --color-on-deep-rule: rgba(242, 238, 227, 0.16);
-  --color-on-deep-rule-strong: rgba(242, 238, 227, 0.4);
-  --color-card: #F2EEE3;
-  --color-card-ink: #0F1A15;
-  --color-card-muted: #54655C;
-  --color-card-rule: rgba(15, 26, 21, 0.2);
+  --color-selection: rgba(224, 109, 70, 0.28);
+  --color-deep: var(--color-moss);
+  --color-deep-2: var(--color-moss-raised);
+  --color-on-deep: var(--color-alabaster);
+  --color-on-deep-muted: var(--color-mist-dark);
+  --color-on-deep-placeholder: #8FA394;
+  --color-on-deep-rule: rgba(242, 240, 230, 0.16);
+  --color-on-deep-rule-strong: rgba(242, 240, 230, 0.42);
+  --color-card: var(--color-alabaster);
+  --color-card-ink: var(--color-moss-black);
+  --color-card-muted: var(--color-mist-light);
+  --color-card-rule: rgba(22, 33, 24, 0.22);
   --color-error: #9C3A2B;
-  --color-error-on-deep: #FFB4A0;
-  --color-shadow: rgba(15, 26, 21, 0.1);
+  --color-error-on-deep: #F6B4A2;
+  --color-shadow: rgba(16, 26, 18, 0.12);
   --color-mask: #ffffff;
+
+  /* Surface state tokens: containers bind fg/bg explicitly per surface so
+     text never sits unbound over a surface that is mid-transition. */
+  --surface-bg: var(--color-alabaster);
+  --surface-fg: var(--color-moss-black);
+  --surface-muted: var(--color-mist-light);
+  --surface-rule: var(--color-rule);
+  --surface-rule-strong: var(--color-rule-strong);
+  --surface-accent-text: var(--color-highlight-deep);
+  --surface-transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
 
   /* Faces */
   --font-display: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
@@ -156,8 +182,24 @@
   --z-skip: 800;
 }
 
+/* Surface states: [data-tone] and [data-surface] both bind explicit
+   foreground / background pairs. Light surfaces resolve to alabaster + moss
+   ink; dark surfaces resolve to dark moss + alabaster ink. */
+[data-tone="light"],
+[data-surface="light"] {
+  --surface-bg: var(--color-alabaster);
+  --surface-fg: var(--color-moss-black);
+  --surface-muted: var(--color-mist-light);
+  --surface-rule: var(--color-rule);
+  --surface-rule-strong: var(--color-rule-strong);
+  --surface-accent-text: var(--color-highlight-deep);
+  color: var(--surface-fg);
+  transition: var(--surface-transition);
+}
+
 /* Dark scenes remap the semantic tokens so shared components adapt in place */
-[data-tone="dark"] {
+[data-tone="dark"],
+[data-surface="dark"] {
   --color-ink: var(--color-on-deep);
   --color-ink-2: var(--color-on-deep-muted);
   --color-muted: var(--color-on-deep-muted);
@@ -165,11 +207,18 @@
   --color-rule-strong: var(--color-on-deep-rule-strong);
   --color-sage: var(--color-sage-mist);
   --color-sage-soft: var(--color-sage-mist);
-  --color-signal-text: #FF7A45;
+  --color-signal-text: var(--color-highlight-soft);
   --color-focus: var(--color-accent-2);
   --color-on-invert: var(--color-deep);
-  --color-selection: rgba(255, 90, 31, 0.34);
-  color: var(--color-on-deep);
+  --color-selection: rgba(243, 169, 140, 0.36);
+  --surface-bg: var(--color-moss);
+  --surface-fg: var(--color-alabaster);
+  --surface-muted: var(--color-mist-dark);
+  --surface-rule: var(--color-on-deep-rule);
+  --surface-rule-strong: var(--color-on-deep-rule-strong);
+  --surface-accent-text: var(--color-highlight-soft);
+  color: var(--surface-fg);
+  transition: var(--surface-transition);
 }
 
 @media (max-width: 1100px) {
@@ -215,8 +264,18 @@ body {
 
 html {
   -webkit-text-size-adjust: 100%;
-  background: var(--color-deep);
+  color-scheme: dark light;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
   scrollbar-color: var(--color-sage-soft) var(--color-deep);
+  transition: var(--surface-transition);
+}
+
+/* The base surface follows the active scene tone so extensions and native UI
+   always read a foreground/background pair that matches what is on screen. */
+html.is-deep {
+  background-color: var(--color-deep);
+  color: var(--color-on-deep);
 }
 
 html.is-locked {
@@ -226,8 +285,9 @@ html.is-locked {
 
 body {
   margin: 0;
-  background: var(--color-deep);
+  background-color: var(--color-paper);
   color: var(--color-ink);
+  accent-color: var(--color-accent);
   font-family: var(--font-body);
   font-size: var(--text-md);
   font-weight: 400;
@@ -236,6 +296,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   caret-color: var(--color-accent);
+  transition: var(--surface-transition);
+}
+
+html.is-deep body {
+  background-color: var(--color-deep);
+  color: var(--color-on-deep);
 }
 
 ::selection {
@@ -380,10 +446,11 @@ footer[id] {
 
 .field-fallback {
   z-index: 0;
-  background:
-    radial-gradient(70% 60% at 82% 12%, rgba(86, 117, 103, 0.16) 0%, rgba(86, 117, 103, 0) 60%),
-    radial-gradient(60% 55% at 8% 92%, rgba(255, 90, 31, 0.08) 0%, rgba(255, 90, 31, 0) 60%),
-    linear-gradient(160deg, #F5F1E7 0%, #EEE8DA 52%, #E6DFCE 100%);
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(70% 60% at 82% 12%, rgba(168, 184, 170, 0.22) 0%, rgba(168, 184, 170, 0) 60%),
+    radial-gradient(60% 55% at 8% 92%, rgba(224, 109, 70, 0.09) 0%, rgba(224, 109, 70, 0) 60%),
+    linear-gradient(160deg, #F7F5EE 0%, #F2F0E6 52%, #E8E4D6 100%);
 }
 
 .field {
@@ -395,9 +462,23 @@ footer[id] {
   display: none;
 }
 
+/* When the WebGL field is absent (or JS is off) every scene declares its own
+   opaque surface explicitly, in both tones. */
+.no-webgl [data-tone="light"],
+.no-webgl [data-surface="light"],
+html:not(.js) [data-tone="light"],
+html:not(.js) [data-surface="light"] {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
 .no-webgl [data-tone="dark"],
-html:not(.js) [data-tone="dark"] {
-  background: linear-gradient(160deg, #0C1612 0%, #13251D 58%, #0B1411 100%);
+.no-webgl [data-surface="dark"],
+html:not(.js) [data-tone="dark"],
+html:not(.js) [data-surface="dark"] {
+  background-color: var(--color-deep);
+  background-image: linear-gradient(160deg, #243326 0%, #2E4031 58%, #1F2C21 100%);
+  color: var(--color-on-deep);
 }
 
 .grain {
@@ -566,10 +647,7 @@ main,
   border: 1px solid var(--color-rule-strong);
   border-radius: var(--radius-pill);
   color: var(--color-ink);
-  transition:
-    background-color var(--dur-short) var(--ease-out),
-    border-color var(--dur-short) var(--ease-out),
-    color var(--dur-short) var(--ease-out);
+  transition: var(--surface-transition);
 }
 
 .hud__btn:hover {
@@ -642,11 +720,13 @@ main,
   z-index: var(--z-modal);
   display: block;
   overflow: clip;
-  color: var(--color-on-deep);
-  background:
-    radial-gradient(85% 75% at 8% 100%, rgba(255, 90, 31, 0.2) 0%, rgba(255, 90, 31, 0) 58%),
-    radial-gradient(60% 55% at 92% 0%, rgba(86, 117, 103, 0.24) 0%, rgba(86, 117, 103, 0) 62%),
-    linear-gradient(160deg, #0C1612 0%, #102019 55%, #0A1310 100%);
+  color: var(--surface-fg);
+  background-color: var(--surface-bg);
+  transition: var(--surface-transition);
+  background-image:
+    radial-gradient(85% 75% at 8% 100%, rgba(224, 109, 70, 0.22) 0%, rgba(224, 109, 70, 0) 58%),
+    radial-gradient(60% 55% at 92% 0%, rgba(168, 184, 170, 0.22) 0%, rgba(168, 184, 170, 0) 62%),
+    linear-gradient(160deg, #243326 0%, #2E4031 55%, #1F2C21 100%);
 }
 
 .threshold-skipped .threshold,
@@ -666,7 +746,7 @@ main,
   line-height: 0.75;
   letter-spacing: -0.06em;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(242, 238, 227, 0.08);
+  -webkit-text-stroke: 1px rgba(242, 240, 230, 0.09);
   pointer-events: none;
   z-index: 0;
 }
@@ -744,7 +824,7 @@ main,
   font-style: italic;
   font-weight: 500;
   font-size: 0.72em;
-  color: var(--color-accent);
+  color: var(--color-signal-text);
 }
 
 .threshold__date {
@@ -782,7 +862,7 @@ main,
   font-size: 0.3em;
   font-weight: 500;
   letter-spacing: 0.1em;
-  color: var(--color-accent);
+  color: var(--color-signal-text);
   transform: translateY(-0.25em);
 }
 
@@ -1005,9 +1085,7 @@ main,
   display: flex;
   align-items: center;
   border-bottom: 1px solid transparent;
-  transition:
-    background-color var(--dur-long) var(--ease-out),
-    border-color var(--dur-long) var(--ease-out);
+  transition: var(--surface-transition);
 }
 
 .nav.is-scrolled,
@@ -1033,6 +1111,7 @@ main,
   min-height: 44px;
   color: var(--color-ink);
   white-space: nowrap;
+  transition: var(--surface-transition);
 }
 
 .nav__mark-dot {
@@ -1084,7 +1163,7 @@ main,
   line-height: 1;
   text-transform: uppercase;
   color: var(--color-ink-2);
-  transition: color var(--dur-short) var(--ease-out);
+  transition: var(--surface-transition);
 }
 
 .nav__num {
@@ -1166,10 +1245,12 @@ main,
   top: 100%;
   left: 0;
   right: 0;
-  background: var(--color-paper);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
   border-top: 1px solid var(--color-rule);
   border-bottom: 1px solid var(--color-rule);
-  box-shadow: 0 28px 50px rgba(15, 26, 21, 0.14);
+  box-shadow: 0 28px 50px rgba(16, 26, 18, 0.16);
+  transition: var(--surface-transition);
 }
 
 .nav__panel-inner {
@@ -1191,7 +1272,11 @@ main,
   letter-spacing: -0.02em;
   line-height: 1.1;
   color: var(--color-ink);
-  transition: transform 320ms var(--ease-out);
+  transition:
+    transform 320ms var(--ease-out),
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease;
 }
 
 .nav__panel-link .meta {
@@ -1272,7 +1357,7 @@ main,
 .veil__panel--paper {
   z-index: 3;
   background:
-    radial-gradient(60% 50% at 100% 0%, rgba(86, 117, 103, 0.14) 0%, rgba(86, 117, 103, 0) 60%),
+    radial-gradient(60% 50% at 100% 0%, rgba(74, 92, 77, 0.16) 0%, rgba(74, 92, 77, 0) 60%),
     var(--color-paper);
 }
 
@@ -1310,6 +1395,7 @@ main,
   color: var(--color-ink);
   pointer-events: none;
   white-space: nowrap;
+  transition: var(--surface-transition);
 }
 
 .scene-tag__dot {
@@ -1387,7 +1473,7 @@ html.has-cursor.cursor-down .cursor-ring {
 }
 
 html.has-cursor.is-deep .cursor-ring {
-  border-color: rgba(242, 238, 227, 0.55);
+  border-color: rgba(242, 240, 230, 0.55);
 }
 
 html.has-cursor.is-deep.cursor-active .cursor-ring {
@@ -1416,7 +1502,7 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
   line-height: 0.75;
   letter-spacing: -0.06em;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(15, 26, 21, 0.08);
+  -webkit-text-stroke: 1px rgba(22, 33, 24, 0.08);
   pointer-events: none;
   z-index: 0;
 }
@@ -1669,7 +1755,7 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
   line-height: 0.8;
   letter-spacing: -0.04em;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(242, 238, 227, 0.1);
+  -webkit-text-stroke: 1px rgba(242, 240, 230, 0.1);
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
@@ -1812,7 +1898,7 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
   line-height: 0.8;
   letter-spacing: -0.05em;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(15, 26, 21, 0.13);
+  -webkit-text-stroke: 1px rgba(22, 33, 24, 0.13);
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
@@ -1982,7 +2068,7 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
   line-height: 0.75;
   letter-spacing: -0.04em;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(242, 238, 227, 0.16);
+  -webkit-text-stroke: 1px rgba(242, 240, 230, 0.16);
   pointer-events: none;
   user-select: none;
 }
@@ -2382,7 +2468,8 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
   padding: 4px;
   border: 1px solid var(--color-rule-strong);
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-paper) 74%, transparent);
+  background-color: color-mix(in srgb, var(--color-paper) 82%, transparent);
+  color: var(--color-ink);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
@@ -2424,7 +2511,7 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
-  transition: color var(--dur-short) var(--ease-out);
+  transition: var(--surface-transition);
 }
 
 .map-tab:hover {
@@ -2444,9 +2531,11 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: clip;
-  background: var(--color-paper-2);
+  background-color: var(--color-paper-2);
+  color: var(--color-ink);
   border: 1px solid var(--color-rule-strong);
   border-radius: var(--radius-card);
+  transition: var(--surface-transition);
 }
 
 .acara__map-fallback {
@@ -2610,17 +2699,17 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
 .form-field textarea {
   width: 100%;
   min-height: 48px;
-  padding: 12px 0;
-  background: transparent;
+  padding: 12px 14px;
+  background-color: color-mix(in srgb, var(--color-moss-raised) 66%, transparent);
   color: var(--color-on-deep);
   border: 0;
   border-bottom: 1px solid var(--color-on-deep-rule-strong);
-  border-radius: 0;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
   font-family: var(--font-body);
   font-size: 1.05rem;
   font-weight: 400;
   line-height: 1.6;
-  transition: border-color var(--dur-short) var(--ease-out);
+  transition: var(--surface-transition);
 }
 
 .form-field textarea {
@@ -2774,22 +2863,25 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
   color: var(--color-card-ink);
   border: 1px solid var(--color-card-rule);
   border-radius: var(--radius-card);
-  box-shadow: 0 1px 0 rgba(15, 26, 21, 0.04);
+  box-shadow: 0 1px 0 rgba(16, 26, 18, 0.05);
   transition:
     transform 420ms var(--ease-out),
-    box-shadow 420ms var(--ease-out);
+    box-shadow 420ms var(--ease-out),
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease;
 }
 
 .wish:hover {
   transform: translateY(-3px);
-  box-shadow: 0 16px 32px rgba(4, 10, 8, 0.28);
+  box-shadow: 0 16px 32px rgba(12, 20, 14, 0.3);
 }
 
 .wish__mark {
   width: 26px;
   height: 12px;
   margin-bottom: 14px;
-  color: var(--color-accent);
+  color: var(--color-highlight-deep);
 }
 
 .wish__text {
@@ -2912,7 +3004,7 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
   font-style: italic;
   font-weight: 500;
   font-size: 0.72em;
-  color: var(--color-accent);
+  color: var(--color-signal-text);
 }
 
 .footer__base {
@@ -3370,5 +3462,111 @@ html.has-cursor.is-deep.cursor-active .cursor-ring {
   }
   .threshold__arabic {
     font-size: 1.2rem;
+  }
+}
+
+/* ------------------------------------------------------ forced colors -- */
+/* System high-contrast modes: drop the decorative shader/grain layers and
+   fall back to system colours with explicit borders on every control. */
+@media (forced-colors: active) {
+  .field,
+  .field-fallback,
+  .grain,
+  .cursor-dot,
+  .cursor-ring,
+  .progress,
+  .threshold::before,
+  .hero::before,
+  .covenant__kinetic,
+  .mempelai__ghost,
+  .oath__index {
+    display: none !important;
+  }
+
+  html,
+  body,
+  html.is-deep,
+  html.is-deep body,
+  [data-tone],
+  [data-surface],
+  .threshold,
+  .wish,
+  .nav__panel,
+  .acara__map-fallback,
+  .acara__map-frame {
+    background-color: Canvas !important;
+    background-image: none !important;
+    color: CanvasText !important;
+    -webkit-text-stroke: 0 !important;
+  }
+
+  * {
+    box-shadow: none !important;
+  }
+
+  .btn,
+  .hud__btn,
+  .scene-tag,
+  .map-tab,
+  .nav__panel-link,
+  .acara__map-tabs,
+  .form-field input[type="text"],
+  .form-field textarea,
+  .choice__dot {
+    background-color: Canvas !important;
+    color: CanvasText !important;
+    border: 1px solid CanvasText !important;
+    forced-color-adjust: none;
+  }
+
+  .btn--accent,
+  .hud__btn:hover,
+  .hud[data-state="playing"] .hud__btn,
+  .map-tab[aria-selected="true"] {
+    background-color: Highlight !important;
+    color: HighlightText !important;
+    border-color: Highlight !important;
+  }
+
+  .nav__link.is-current {
+    color: Highlight !important;
+    text-decoration: underline;
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled="true"],
+  .hud__btn:disabled,
+  .hud__btn[aria-disabled="true"],
+  .form-field input::placeholder,
+  .form-field textarea::placeholder {
+    color: GrayText !important;
+    border-color: GrayText !important;
+  }
+
+  .veil {
+    display: none !important;
+  }
+
+  :focus-visible,
+  .form-field input[type="text"]:focus-visible,
+  .form-field textarea:focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 3px;
+  }
+
+  .botanical,
+  .vine {
+    color: CanvasText !important;
+  }
+
+  /* Keep the outlined Diwani glyphs visible: pin them to CanvasText and let
+     the pen mask keep its own white stroke instead of being remapped. */
+  .cal {
+    color: CanvasText !important;
+    forced-color-adjust: none;
+  }
+
+  .cal__trace {
+    display: none !important;
   }
 }

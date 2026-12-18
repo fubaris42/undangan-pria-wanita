@@ -21,9 +21,9 @@
   var ready = false;
   var tickerBound = false;
   var pointer = { x: -9999, y: -9999, inside: false, down: false };
-  var fillColor = "#6B8378";
-  var strokeColor = "#3B5249";
-  var threadColor = "59, 82, 73";
+  var fillColor = "#7E9585";
+  var strokeColor = "#4F6557";
+  var threadColor = "79, 101, 87";
   var lastTime = 0;
   var lastScroll = 0;
   var flow = 0;

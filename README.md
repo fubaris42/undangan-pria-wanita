@@ -2,7 +2,7 @@
 
 A zero-raster, brutalist-editorial Islamic wedding invitation built as a static site. No photographs are used anywhere on the page. Every visual is either a hairline SVG botanical, a bespoke Diwani calligraphy path, a generated rosette, or a live WebGL shader field.
 
-The design concept is **MIHRAB / 01**: the earlier quiet "Mihrab Garden" idea pushed into an editorial system. Warm bone paper (`#F2EEE3`), near-black forest ink (`#0F1A15`), sage mist, and a single saffron accent (`#FF5A1F`) reserved for interactive and active states. Oversized Cormorant Garamond display type sits against 10–12 px DM Mono metadata, Plus Jakarta Sans body copy, and Al-Diwani Al-Majd / Samt 7017 Arabic.
+The design concept is **MIHRAB / 01** in a **Dark Moss Green** theme: the earlier quiet "Mihrab Garden" idea pushed into an editorial system. Warm alabaster (`#F2F0E6`), dark moss (`#243326`) with raised forest slate (`#2E4031`) surfaces, deep moss-black ink (`#162118`), sage mist (`#A8B8AA` on dark, `#4A5C4D` on light), and a single burnt terracotta highlight (`#E06D46`) reserved for interactive and active states. Surface states (`[data-tone]` / `[data-surface]`) bind explicit foreground/background token pairs with synced 0.35 s colour transitions, `color-scheme: dark light` plus `<meta name="darkreader-lock">` protect the palette from Dark Reader double-inversion, and a `forced-colors` fallback covers system high-contrast modes. Oversized Cormorant Garamond display type sits against 10–12 px DM Mono metadata, Plus Jakarta Sans body copy, and Al-Diwani Al-Majd / Samt 7017 Arabic.
 
 ## Run locally
 
