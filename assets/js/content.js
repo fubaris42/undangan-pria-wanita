@@ -84,7 +84,7 @@
         start: "2027-01-06",
         end: "2027-01-07",
         /* Used for the Google Maps embed and the "Petunjuk arah" link. */
-        mapQuery: "Banjarnegara, Jawa Tengah",
+        mapQuery: "-7.1911431, 109.8053737",
         filename: "akad-tri-widiyanto-tri-widiyaningsih-20270106.ics",
         uid: "akad-20270106@undangan.local",
         description: "Akad nikah Tri Widiyanto dan Tri Widiyaningsih. Mohon doa restu."
@@ -99,7 +99,7 @@
         allDay: true,
         start: "2027-01-03",
         end: "2027-01-06",
-        mapQuery: "Pesayangan, Penanggungan, Wanayasa, Banjarnegara",
+        mapQuery: "-7.1911431, 109.8053737",
         directionsUrl: "https://maps.app.goo.gl/eJQ1yq5PYL1cX8Qx6?g_st=aw",
         filename: "syukuran-tri-widiyanto-tri-widiyaningsih-20270103.ics",
         uid: "syukuran-20270103@undangan.local",
